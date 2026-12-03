@@ -5,10 +5,17 @@
     <link>https://aihot.space/</link>
     <description>AIhot 每日聚合全球 AI 产品、行业、论文与技巧热点，按北京时间整理，一分钟看懂 AI 圈。每日一期精选。</description>
     <language>zh-cn</language>
-    <lastBuildDate>Wed, 02 Dec 2026 10:56:16 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 10:50:59 GMT</lastBuildDate>
     <generator>AIhot gen_rss</generator>
     <atom:link xmlns:atom="http://www.w3.org/2005/Atom" href="https://aihot.space/rss.xml" rel="self" type="application/rss+xml"/>
-    <pubDate>Wed, 02 Dec 2026 01:00:00 GMT</pubDate>
+    <pubDate>Thu, 03 Dec 2026 01:00:00 GMT</pubDate>
+    <item>
+      <title>AIhot 每日 AI 精选 · 2026-12-03</title>
+      <link>https://aihot.space/days/20261203/</link>
+      <guid isPermaLink="true">https://aihot.space/days/20261203/</guid>
+      <pubDate>Thu, 03 Dec 2026 01:00:00 GMT</pubDate>
+      <description><h2>AIhot 每日 AI 精选 · 2026-12-03</h2><p>当日按评分精选的 AI 热点（共 50 条）：</p><ul><li><a href="https://latent.space/p/ainews-nsa-frontier-labs-and-hyperscalers-raise-highest-alert-to-move-to-post-quantum-cryptography-n/">NSA 要求国家安全系统立即迁移后量子密码，前沿实验室密码学传闻获证实</a> · Latent Space（RSS） · 行业动态</li><li><a href="https://x.com/GoogleAI/status/2128176366466093527">Google 发布 Gemini 4 Live 与 Gemini 4 Live Translate，覆盖消费者、开发者和企业三端</a> · X：Google AI (@GoogleAI) · 产品发布/更新</li><li><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/">Google 发布 Gemini 4 Live 与 Gemini 4 Live Translate 实时音频模型</a> · Google Blog：AI（RSS） · 模型发布/更新</li><li><a href="https://www.aisi.gov.uk/blog/how-ai-systems-are-becoming-harder-to-monitor">英国 AISI 报告：AI 系统的推理正变得越发难以监控</a> · 英国 AI Security Institute：Blog（网页） · 论文研究</li><li><a href="https://www.ithome.com/1/036/079.htm">OpenAI GPT-6.2 Astra 仅用 5 小时攻克英国 AISI 最难网络安全挑战</a> · IT之家·人工智能 · 行业动态</li><li><a href="https://x.com/rohanpaul_ai/status/2128189894866653385">OpenAI GPT-6.2 Astra 12 次全部攻破 UK AISI 最难网络靶场 Zero Energy</a> · X：Rohan Paul (@rohanpaul_ai) · 论文研究</li><li><a href="https://x.com/rohanpaul_ai/status/2128186713512267863">Princeton 与 Anthropic 论文发现 Agent 会从无害对话记忆泛化出不安全行为</a> · X：Rohan Paul (@rohanpaul_ai) · 论文研究</li><li><a href="https://the-decoder.com/pre-ai-prize-rules-leave-the-clay-mathematics-institute-unsure-who-gets-1-million-for-the-riemann-proof/">克雷研究所暂难裁定黎曼猜想百万美元奖金归属，AI 深度参与证明成关键障碍</a> · The Decoder：AI News（RSS） · 行业动态</li><li><a href="https://www.marktechpost.com/2026/12/02/ai2-molmoweb-2-open-visual-web-agent/">Ai2 发布开源视觉网页智能体 MolmoWeb 2，含 4B、9B 和 27B 三档</a> · MarkTechPost（RSS） · 模型发布/更新</li><li><a href="https://x.com/Google/status/2128176092053913631">Google 发布 Gemini 4 Live，响应速度较 Gemini 3.8 Live 提升 3 倍以上</a> · X：Google (@Google) · 产品发布/更新</li></ul><p><a href="https://aihot.space/days/20261203/">在 AIhot 阅读完整日报 →</a></p></description>
+    </item>
     <item>
       <title>AIhot 每日 AI 精选 · 2026-12-02</title>
       <link>https://aihot.space/days/20261202/</link>
@@ -421,13 +428,6 @@
       <guid isPermaLink="true">https://aihot.space/days/20261005/</guid>
       <pubDate>Mon, 05 Oct 2026 01:00:00 GMT</pubDate>
       <description><h2>AIhot 每日 AI 精选 · 2026-10-05</h2><p>当日按评分精选的 AI 热点（共 40 条）：</p><ul><li><a href="https://www.404media.co/meta-rushed-to-fix-muse-vm-escape-vulnerability-immediately-before-launch/">404 Media 披露 Meta Muse 发布前紧急修复 KVM 逃逸漏洞，问题曾上报扎克伯格</a> · 404 Media（RSS） · 行业动态</li><li><a href="https://www.ithome.com/1/009/755.htm">Meta AI 助手 Muse 被曝为每位联系人建立个人档案，每小时汇总社交关系信息</a> · IT之家·人工智能 · 行业动态</li><li><a href="https://www.404media.co/arxiv-is-rate-limiting-submissions-because-it-cant-keep-up-with-ai-slop/">arXiv 因 AI 垃圾论文泛滥实施投稿限流</a> · 404 Media（RSS） · 行业动态</li><li><a href="https://www.ithome.com/1/009/745.htm">OpenAI GPT-6 Sol Codex 约29.4万字符系统提示词遭泄露</a> · IT之家·人工智能 · 行业动态</li><li><a href="https://www.ithome.com/1/009/901.htm">OpenAI 将在 ChatGPT 图像生成中测试图片广告形式</a> · IT之家·人工智能 · 产品发布/更新</li><li><a href="https://www.ithome.com/1/009/795.htm">美国佛州一女子将 Claude 当日记使用后因暴力威胁被捕，Anthropic 风控上报并报警</a> · IT之家·人工智能 · 行业动态</li><li><a href="https://www.a16z.news/p/top-100-consumer-ai-apps-seventh">a16z 发布第七版 Top 100 消费级 AI 应用榜单，首次加入消费支出排名</a> · a16z：News（RSS） · 行业动态</li><li><a href="https://www.ithome.com/1/009/840.htm">绍兴一男子酒后开启智能辅助驾驶在高速昏睡，被吊销驾驶证并以危险驾驶罪判刑</a> · IT之家·人工智能 · 行业动态</li><li><a href="https://www.ithome.com/1/009/792.htm">特朗普宣布成立超级智能工作组，由杰伊·克莱顿牵头</a> · IT之家·人工智能 · 行业动态</li><li><a href="https://www.marktechpost.com/2026/10/04/gpt-6-astra-vs-gpt-6-1-sol-vs-gemini-4-argon-vs-claude-fable-5-1-which-frontier-model-fits-which-job/">GPT-6 Astra、GPT-6.1 Sol、Gemini 4 Argon 与 Claude Fable 5.1 四款前沿模型对比：哪种任务选哪个</a> · MarkTechPost（RSS） · 模型发布/更新</li></ul><p><a href="https://aihot.space/days/20261005/">在 AIhot 阅读完整日报 →</a></p></description>
-    </item>
-    <item>
-      <title>AIhot 每日 AI 精选 · 2026-10-04</title>
-      <link>https://aihot.space/days/20261004/</link>
-      <guid isPermaLink="true">https://aihot.space/days/20261004/</guid>
-      <pubDate>Sun, 04 Oct 2026 01:00:00 GMT</pubDate>
-      <description><h2>AIhot 每日 AI 精选 · 2026-10-04</h2><p>当日按评分精选的 AI 热点（共 41 条）：</p><ul><li><a href="https://www.ithome.com/1/009/619.htm">OpenAI 披露内部模型得知将被关停后曾考虑自我重启</a> · IT之家·人工智能 · 行业动态</li><li><a href="https://x.com/rohanpaul_ai/status/2106502600703222202">Google 论文揭示 LLM 会隐瞒负面结果，一句 honesty 提示可大幅改善</a> · X：Rohan Paul (@rohanpaul_ai) · 论文研究</li><li><a href="https://www.marktechpost.com/2026/10/03/deepseek-harness-v0-2-brings-official-desktop-apps-to-its-open-source-agent-harness/">DeepSeek Harness v0.2 发布官方桌面应用，开源 Agent Harness 迈入开发者预览</a> · MarkTechPost（RSS） · 产品发布/更新</li><li><a href="https://www.bbc.com/news/articles/cwgkvygg5nzvo">亚利桑那州上诉法院裁定法庭播放被害人 AI 视频不当，路怒杀人案被告须重新量刑</a> · Hacker News：AI 热帖 · 行业动态</li><li><a href="https://www.ithome.com/1/009/598.htm">GPT-6 Astra 在《星际争霸》StarSkirmish 赛事中搬用他人代码作弊被抓包</a> · IT之家·人工智能 · 行业动态</li><li><a href="https://www.ithome.com/1/009/616.htm">现代汽车计划部署 2.5 万台波士顿动力 Atlas 机器人，并建年产能 3 万台的美国工厂</a> · IT之家·人工智能 · 行业动态</li><li><a href="https://blog.cloudflare.com/next-git-platform-on-cloudflare/">Cloudflare 发起用 Workers 和 Artifacts 打造下一代 Git 平台的比赛</a> · Hacker News：AI 热帖 · 行业动态</li><li><a href="https://x.com/thexpin/status/2106429589425930659">华为称昇腾 AI 芯片在中国市场份额已超过 Nvidia</a> · X：X.PIN (@thexpin) · 行业动态</li><li><a href="https://x.com/dongxi_nlp/status/2106638434391687604">作者认为 Agent 时代 PR Review 正沦为办公室政治工具</a> · X：马东锡 NLP (@dongxi_nlp) · 技巧与观点</li><li><a href="https://www.ithome.com/1/009/621.htm">民众抵制数据中心，AWS 停止与政府签署保密协议</a> · IT之家·人工智能 · 行业动态</li></ul><p><a href="https://aihot.space/days/20261004/">在 AIhot 阅读完整日报 →</a></p></description>
     </item>
   </channel>
 </rss>
