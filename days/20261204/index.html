@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" type="application/rss+xml" title="AIhot 每日 AI 精选" href="/rss.xml">
+<title>AI 日报 · 2026年12月4日 周五</title>
+<style>
+  :root{
+    --bg:#f5f7fb; --panel:#ffffff; --ink:#1f2937; --muted:#6b7280;
+    --line:#e5e7eb; --shadow:0 1px 3px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06);
+    --radius:16px; --navh:58px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .hero{background:linear-gradient(135deg,#1e3a8a 0%,#2563eb 55%,#0e7490 100%);
+    color:#fff;padding:48px 24px 40px;text-align:center}
+  .hero .kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;opacity:.85;margin:0 0 10px}
+  .hero h1{margin:0;font-size:clamp(28px,5vw,46px);font-weight:800;letter-spacing:.5px}
+  .hero .total{margin:18px 0 6px;font-size:15px;opacity:.95}
+  .hero .total b{font-size:30px;font-weight:800;vertical-align:-3px;margin:0 4px}
+  .stats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+  .stat{background:rgba(255,255,255,.16);backdrop-filter:blur(4px);
+    border:1px solid rgba(255,255,255,.25);border-radius:999px;
+    padding:8px 16px;font-size:14px;display:flex;align-items:center;gap:8px}
+  .stat .dot{width:9px;height:9px;border-radius:50%}
+  .stat b{font-weight:700}
+  .nav{position:sticky;top:var(--navh);z-index:20;background:rgba(255,255,255,.92);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+    display:flex;gap:8px;padding:10px 16px;overflow-x:auto}
+  .nav a{flex:0 0 auto;font-size:14px;color:var(--muted);
+    border:1px solid var(--line);border-radius:999px;padding:6px 14px;min-height:44px;
+    display:flex;align-items:center;gap:6px;transition:.2s;white-space:nowrap;
+    background:transparent;--active-bg:#2563eb}
+  .nav a .c{font-weight:700;color:var(--ink)}
+  .nav a:hover{background:#f3f4f6}
+  .nav a.active{color:#fff;border-color:transparent;background:var(--active-bg)}
+  .nav a.active .c{color:#fff}
+  .shell{max-width:1400px;margin:0 auto;padding:24px 20px 60px;
+    display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:start}
+  .wrap{min-width:0;padding:0}
+  .section{margin:38px 0;scroll-margin-top:calc(var(--navh) + 16px)}
+  .sec-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+  .sec-head .bar{width:5px;height:26px;border-radius:3px}
+  .sec-head h2{margin:0;font-size:21px;font-weight:800}
+  .sec-head .pill{margin-left:auto;font-size:13px;color:var(--muted);
+    background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 18px 16px;box-shadow:var(--shadow);display:flex;flex-direction:column;
+    gap:10px;transition:transform .18s,box-shadow .18s;position:relative;overflow:hidden}
+  .card:hover{transform:translateY(-3px);box-shadow:0 6px 16px rgba(16,24,40,.12),0 14px 36px rgba(16,24,40,.10)}
+  .card .num{position:absolute;top:0;right:0;font-size:13px;font-weight:800;color:#fff;
+    padding:4px 12px;border-bottom-left-radius:14px}
+  .card .title{font-size:16px;font-weight:700;line-height:1.45;padding-right:34px;color:var(--ink)}
+  .card .title:hover{text-decoration:underline}
+  .chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);
+    background:#f3f4f6;border-radius:999px;padding:3px 10px;width:fit-content}
+  .card .summary{font-size:14px;color:#374151;margin:0}
+  .card .foot{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    margin-top:4px;padding-top:10px;border-top:1px dashed var(--line)}
+  .card .time{font-size:12.5px;color:var(--muted)}
+  .card .read{font-size:13px;font-weight:700;color:#2563eb;white-space:nowrap}
+  .card .read:hover{text-decoration:underline}
+  .empty{grid-column:1/-1;background:var(--panel);border:1px dashed var(--line);
+    border-radius:var(--radius);padding:26px;text-align:center;color:var(--muted);font-size:14px}
+  footer{max-width:1400px;margin:0 auto;padding:24px 20px 50px;color:var(--muted);font-size:13px;
+    border-top:1px solid var(--line)}
+  footer a{color:#2563eb;font-weight:600}
+  footer .note{margin-top:8px;font-size:12.5px;opacity:.85}
+  @media (max-width:560px){
+    .hero{padding:36px 16px 30px}
+    .grid{grid-template-columns:1fr}
+    .wrap{padding:20px 14px 50px}
+  }
+  /* 站点级导航（日报页内联，避免引用根站资源） */
+  .site-nav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .site-nav .inner{max-width:1400px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:16px}
+  .brand{font-size:18px;font-weight:800;color:#2563eb;letter-spacing:.5px;white-space:nowrap}
+  .brand small{display:block;font-size:11px;font-weight:500;color:#6b7280;letter-spacing:.1em}
+  .nav-links{display:flex;align-items:center;gap:8px;margin-left:auto;overflow-x:auto;
+    min-width:0;scrollbar-width:none;-ms-overflow-style:none}
+  .nav-links::-webkit-scrollbar{display:none}
+  .nav-links a{flex:0 0 auto;font-size:14px;color:#6b7280;border:1px solid var(--line);
+    border-radius:999px;padding:6px 16px;min-height:44px;display:inline-flex;align-items:center;
+    white-space:nowrap;transition:transform .2s,background .2s,color .2s}
+  .nav-links a:hover{background:#f3f4f6;transform:translateY(-1px)}
+  .nav-links a.active{color:#fff;background:#2563eb;border-color:transparent}
+  .nav-links a.soon{color:#6b7280;cursor:default;opacity:.7}
+  .nav-links a.soon:hover{background:transparent;transform:none}
+  .tag-soon{font-size:10px;background:#f5f7fb;border:1px solid var(--line);border-radius:999px;padding:1px 6px;margin-left:6px;color:#6b7280}
+  .site-footer{max-width:1400px;margin:0 auto;padding:24px 20px 50px;color:#6b7280;font-size:13px;border-top:1px solid var(--line)}
+  .site-footer a{color:#2563eb;font-weight:600}
+  .site-footer .note{margin-top:8px;font-size:12.5px;opacity:.85}
+  @media (max-width:560px){.brand small{display:none}}
+
+  /* 工具条：排序 + 显示条数（sticky 跟随滚动；仅作用于下方 5 个分类版块，AI 热点榜不受控） */
+  .toolbar{position:sticky;top:calc(var(--navh) + var(--nav2h,52px));z-index:18;
+    max-width:1400px;margin:0 auto;padding:12px 20px;
+    background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+    display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .tb-tag{font-size:12.5px;font-weight:700;color:#2563eb;background:#eff6ff;
+    border:1px solid #c7d2fe;border-radius:999px;padding:5px 12px;white-space:nowrap}
+  .ctl{appearance:none;-webkit-appearance:none;min-height:44px;font:inherit;font-size:14px;
+    font-weight:700;color:var(--ink);background:#fff
+    url("data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8'><path d='M1 1.5L6 6.5L11 1.5' fill='none' stroke='%236b7280' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>")
+    no-repeat right 14px center;background-size:12px 8px;
+    border:1px solid var(--line);border-radius:999px;padding:10px 38px 10px 16px;
+    cursor:pointer;box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s}
+  .ctl:hover{border-color:#a5b4fc}
+  .ctl:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+  .toolbar .hint{font-size:13px;color:var(--muted);margin-left:auto}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+    clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  @media (max-width:560px){
+    .toolbar{position:static;border-bottom:none;padding:12px 14px 0;gap:8px}
+    .tb-tag{flex:1 1 100%;text-align:center;border-radius:8px}
+    .ctl{flex:1 1 calc(50% - 4px);min-width:0;font-size:13.5px;padding:10px 34px 10px 14px;
+      background-position:right 12px center}
+    .toolbar .hint{flex:1 1 100%;margin-left:0;text-align:center}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .card{transition:none}
+    .card:hover{transform:none}
+  }
+  /* 卡片元信息行（来源 + 评分角标） */
+  .meta-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .score-badge{display:inline-flex;align-items:center;font-size:12px;font-weight:700;
+    color:#b45309;background:#fef3c7;border:1px solid #fde68a;border-radius:999px;
+    padding:3px 9px;line-height:1.2}
+
+  /* AI 热点榜模块（hot-topics 近48h快照，暖色强调以区别于分类版块） */
+  .hot{margin:30px 0 8px;scroll-margin-top:calc(var(--navh) + 16px)}
+  .hot-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+  .hot-head .bar{width:5px;height:26px;border-radius:3px;
+    background:linear-gradient(180deg,#f97316,#ef4444)}
+  .hot-head h2{margin:0;font-size:21px;font-weight:800}
+  .hot-head .pill{margin-left:auto;font-size:13px;color:var(--muted);
+    background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+  .hot-list{display:flex;flex-direction:column;gap:10px}
+  .hot-row{display:flex;align-items:center;gap:14px;background:var(--panel);
+    border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);
+    transition:transform .18s,box-shadow .18s}
+  .hot-row:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(239,68,68,.14)}
+  .hot-rank{flex:0 0 auto;width:34px;height:34px;border-radius:10px;display:flex;
+    align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#fff;
+    background:linear-gradient(135deg,#f97316,#ef4444)}
+  .hot-rank.top{box-shadow:0 0 0 3px rgba(249,115,22,.18)}
+  .hot-main{flex:1 1 auto;min-width:0}
+  .hot-title{font-size:15.5px;font-weight:700;line-height:1.45;color:var(--ink);
+    text-decoration:none}
+  .hot-title:hover{text-decoration:underline}
+  .hot-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:7px}
+  .hot-src{font-size:12.5px;color:var(--muted);background:#f3f4f6;border-radius:999px;padding:3px 10px}
+  /* 热点榜：排名 + 标题(黑字 + 可点 → aihot 聚合页) + 来源 chip + 阅读原文(→original 真实出处)
+     指标（信号/信源/来龙去脉）已按 0905 决策移除；
+     标题口径与模型卡片完全一致：黑字 var(--ink)、hover 出下划线、<a> 跳转 aihot 聚合页 */
+  .hot-read{font-size:13px;font-weight:700;color:#2563eb;white-space:nowrap;
+    text-decoration:none}
+  .hot-read:hover{color:#4338ca;text-decoration:underline}
+  @media (max-width:560px){
+    .hot{margin:22px 0 6px}
+    .hot-row{gap:10px;padding:12px}
+    .hot-rank{width:30px;height:30px;font-size:14px}
+    .hot-title{font-size:14.5px}
+  }
+  /* ===== 左栏布局（≥1200px：分类导航 + 显示设置收进左栏；<1200px 回落顶部横条） ===== */
+  .rail{position:sticky;top:calc(var(--navh) + 16px);align-self:start;
+    max-height:calc(100vh - var(--navh) - 32px);overflow:auto;
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px 14px;box-shadow:var(--shadow)}
+  .rail-title{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.08em;
+    margin:0 0 10px;padding-left:2px}
+  .rail-sep{height:1px;background:var(--line);margin:16px 0}
+  .rail .nav{flex-direction:column;gap:6px;padding:0;overflow:visible;position:static;
+    background:none;border-bottom:none;backdrop-filter:none}
+  .rail .nav a{width:100%;justify-content:space-between;border-radius:10px;
+    padding:8px 12px;font-size:13.5px}
+  .rail .toolbar{position:static;flex-direction:column;align-items:stretch;gap:10px;
+    padding:0;max-width:none;margin:0;background:none;border-bottom:none;backdrop-filter:none}
+  .rail .ctl{width:100%}
+  .rail .toolbar .hint{margin-left:0;text-align:left;font-size:12.5px;line-height:1.7}
+  @media (max-width:1199px){
+    .shell{display:block;padding:18px 20px 50px}
+    .rail{position:sticky;top:var(--navh);z-index:20;max-height:none;overflow:visible;
+      background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-radius:0;
+      border-left:none;border-right:none;border-bottom:1px solid var(--line);
+      margin:0 -20px 20px;padding:10px 20px;display:flex;flex-wrap:wrap;
+      gap:8px;align-items:center}
+    .rail-title,.rail-sep{display:none}
+    .rail .nav{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;width:100%}
+    .rail .nav a{width:auto}
+    .rail .toolbar{flex-direction:row;flex-wrap:wrap;width:100%;gap:8px}
+    .rail .ctl{width:auto;flex:1 1 auto}
+    .rail .toolbar .hint{flex:1 1 100%;text-align:left}
+    .section,.hot{scroll-margin-top:calc(var(--navh) + 116px)}
+  }
+  @media (max-width:560px){
+    .shell{padding:14px 14px 50px}
+    .rail{margin:0 -14px 16px;padding:10px 14px}
+    .rail .nav a{padding:6px 12px;font-size:13px}
+    .rail .ctl{flex:1 1 calc(50% - 4px);font-size:13.5px}
+    .section,.hot{scroll-margin-top:calc(var(--navh) + 152px)}
+  }
+</style>
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="inner">
+      <a class="brand" href="https://aihot.space/">AIhot<small>每日 AI 热点</small></a>
+      <div class="nav-links">
+        <a href="/">首页</a>
+        <a href="/today" class="active">今日新闻</a>
+        <a href="/week">一周新闻</a>
+        <a href="/search.html">搜索</a>
+        <a href="/about/">关于</a>
+        <a href="/contact/">联系</a>
+      </div>
+    </div>
+  </nav>
+  <header class="hero" id="top">
+    <p class="kicker">AI 日报</p>
+    <h1 id="heroDate"></h1>
+    <p class="total">今日共收录 <b id="heroTotal"></b> 条 AI 资讯</p>
+    <div class="stats" id="heroStats"></div>
+  </header>
+
+  <div class="shell">
+    <aside class="rail">
+      <p class="rail-title">本期版块</p>
+      <nav class="nav" id="nav"></nav>
+      <div class="rail-sep"></div>
+      <p class="rail-title">显示设置</p>
+      <div class="toolbar">
+        <label class="sr-only" for="sortSel">排序方式</label>
+        <select class="ctl" id="sortSel">
+          <option value="score">排序 · 评分优先</option>
+          <option value="time">排序 · 时间优先</option>
+        </select>
+        <label class="sr-only" for="topSel">显示条数</label>
+        <select class="ctl" id="topSel"></select>
+        <span class="hint" id="toolHint"></span>
+      </div>
+    </aside>
+    <main class="wrap" id="app"></main>
+  </div>
+
+  <footer>
+    <div>本日报共计 <b id="footTotal"></b> 条，数据来源：<a id="footSource" target="_blank" rel="noopener noreferrer"></a>。</div>
+    <div class="note" id="footGen"></div>
+    <div class="note" id="footNote"></div>
+  </footer>
+
+  <footer class="site-footer">
+    <div>AIhot · 每日 AI 热点聚合 · 数据来源 <a href="https://aihot.news" target="_blank" rel="noopener noreferrer">AIHOT</a></div>
+    </footer>
+
+<script>
+const DATA = {
+  "meta": {
+    "date": "2026-12-04",
+    "heroDate": "2026年12月4日 周五",
+    "total": 50,
+    "sourceName": "AIHOT",
+    "sourceUrl": "https://aihot.news",
+    "generatedNote": "数据检索时间：2026年12月04日 18:51（北京时间）；默认按评分排序、可切换按时间排序。"
+  },
+  "sections": [
+    {
+      "key": "models",
+      "label": "模型发布/更新",
+      "color": "#6366f1",
+      "count": 10,
+      "cards": [
+        {
+          "num": 18,
+          "section": "models",
+          "title": "千问 Qwen4-35B-A3B 登陆 Hugging Face：多模态 MoE 架构与 1M 上下文",
+          "source": "Hugging Face 官方团队博客",
+          "time": "12月4日 10:23（收录）",
+          "summary": "阿里千问团队发布 Qwen4-35B-A3B，Hugging Face 提供 day-0 支持。模型为原生多模态 Mo…",
+          "aihot": "https://aihot.news/items/qstci8ya2akqdfr6xtc3nynqa",
+          "original": "https://huggingface.co/blog/qwen4",
+          "score": 84
+        },
+        {
+          "num": 24,
+          "section": "models",
+          "title": "实测 MiniMax M4：2.74 万亿参数 MoE 模型在算力约束下的表现",
+          "source": "公众号：数字生命卡兹克",
+          "time": "12月4日 08:02（收录）",
+          "summary": "作者实测 MiniMax 新发布的旗舰大模型 M4，总参数 2.74T、激活参数 66B、上下文 100 万 Toke…",
+          "aihot": "https://aihot.news/items/uepa6z2ds4czrd90eom9kg1c1",
+          "original": "https://mp.weixin.qq.com/s/qhlHNcKoivcWHxsMpLOyzA",
+          "score": 78
+        },
+        {
+          "num": 19,
+          "section": "models",
+          "title": "千问发布开源模型 Qwen4-35B-A3B，Apache 2.0 协议，支持 1M token 上下文",
+          "source": "X：通义千问 / Qwen (@Alibaba_Qwen)",
+          "time": "12月4日 10:12（收录）",
+          "summary": "通义千问发布开源模型 Qwen4-35B-A3B，采用 Apache 2.0 协议。该模型为原生多模态 MoE 架构…",
+          "aihot": "https://aihot.news/items/sz4i59unumt3siiaaoke40oq7",
+          "original": "https://x.com/Alibaba_Qwen/status/2128672205282435077",
+          "score": 76
+        },
+        {
+          "num": 13,
+          "section": "models",
+          "title": "Artificial Analysis 评测：Qwen4-35B-A3B 成为 150B 参数以下最智能模型",
+          "source": "X：通义千问 / Qwen (@Alibaba_Qwen)",
+          "time": "12月4日 11:14（收录）",
+          "summary": "Qwen 官方转发 Artificial Analysis 对 Qwen4-35B-A3B 的评测，称其为 150B…",
+          "aihot": "https://aihot.news/items/nd9c2jktrnbqzcybrwsp9wqhz",
+          "original": "https://x.com/Alibaba_Qwen/status/2128689014370918506",
+          "score": 73
+        },
+        {
+          "num": 4,
+          "section": "models",
+          "title": "MiniMax 发布 2.74T 参数开源权重 MoE 模型 M4，针对有限 HBM 硬件设计",
+          "source": "MarkTechPost（RSS）",
+          "time": "12月4日 13:57（收录）",
+          "summary": "MiniMax 发布开源权重 MoE 模型 MiniMax M4，总参数 2.74T、每 token 激活 66B、上…",
+          "aihot": "https://aihot.news/items/ymyi4kedjud7ia58xc4w3j0ys",
+          "original": "https://www.marktechpost.com/2026/12/03/minimax-m4-open-weight-2-74t-moe-model/",
+          "score": 72
+        },
+        {
+          "num": 16,
+          "section": "models",
+          "title": "阿里开源 Qwen4-35B-A3B：每次推理仅激活 3B，部分能力可媲美 Qwen3.8-Flash",
+          "source": "IT之家·人工智能",
+          "time": "12月4日 10:29（收录）",
+          "summary": "阿里千问宣布正式开源 Qwen4-35B-A3B，采用 Qwen4 新一代架构，原生多模态，支持百万上下文，每次推理仅…",
+          "aihot": "https://aihot.news/items/huhupmos0odnls2rmw8yo5nqm",
+          "original": "https://www.ithome.com/1/036/777.htm",
+          "score": 71
+        },
+        {
+          "num": 45,
+          "section": "models",
+          "title": "Black Forest Labs 发布 FLUX 3.1 Image 图像生成与编辑模型",
+          "source": "Black Forest Labs：Blog（网页）",
+          "time": "12月4日 02:10（收录）",
+          "summary": "Black Forest Labs 发布 FLUX 3.1 Image，1 MP 生成仅需 3 秒、16 MP 不到…",
+          "aihot": "https://aihot.news/items/tjd9bbn0m2du6kv0uu4lx4hcs",
+          "original": "https://bfl.ai/blog/flux-3-1",
+          "score": 71
+        },
+        {
+          "num": 11,
+          "section": "models",
+          "title": "Qwen4 35B A3B 发布，Artificial Analysis 评其为 150B 参数以下最智能模型",
+          "source": "X：Artificial Analysis (@ArtificialAnlys)",
+          "time": "12月4日 11:14（收录）",
+          "summary": "Artificial Analysis 评测阿里 Qwen 团队以 Apache 2.0 开源的 Qwen4 35B…",
+          "aihot": "https://aihot.news/items/zl7b8e2p6ngjymzr8k0im09si",
+          "original": "https://x.com/ArtificialAnlys/status/2128682939198374000",
+          "score": 69
+        },
+        {
+          "num": 48,
+          "section": "models",
+          "title": "Ai2 发布开源视觉语言模型 Molmo 3，为模型带来 3D 理解与空间定位能力",
+          "source": "Hugging Face 社区博客",
+          "time": "12月4日 00:49（收录）",
+          "summary": "Ai2 在 Hugging Face 发布开源视觉语言模型 Molmo 3（4B 和 8B），同时开放权重、训练数据和…",
+          "aihot": "https://aihot.news/items/c2sg94r4uckyc1lbkgsqcjlgd",
+          "original": "https://huggingface.co/blog/allenai/molmo3",
+          "score": 68
+        },
+        {
+          "num": 33,
+          "section": "models",
+          "title": "MiniMax M4 上线 OpenRouter 并支持视频输入",
+          "source": "X：MiniMax (@MiniMax_AI)",
+          "time": "12月4日 04:56（收录）",
+          "summary": "MiniMax 官方宣布 MiniMax M4 已上线 OpenRouter，并支持视频输入。作者补充说明视觉编码器每…",
+          "aihot": "https://aihot.news/items/sa7x3ajy0luf53t3idq928zru",
+          "original": "https://x.com/MiniMax_AI/status/2128587377556013236",
+          "score": 67
+        }
+      ]
+    },
+    {
+      "key": "products",
+      "label": "产品发布/更新",
+      "color": "#10b981",
+      "count": 10,
+      "cards": [
+        {
+          "num": 17,
+          "section": "products",
+          "title": "Qwen4-35B-A3B 发布，vLLM 实现 Day-0 支持",
+          "source": "vLLM 官方博客（RSS）",
+          "time": "12月4日 10:25（收录）",
+          "summary": "Qwen 发布 Qwen4 系列首个开源模型 Qwen4-35B-A3B，vLLM 实现 Day-0 支持，覆盖 NV…",
+          "aihot": "https://aihot.news/items/bqy7fgy3szg6ibqtwh6df2eap",
+          "original": "https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b",
+          "score": 76
+        },
+        {
+          "num": 15,
+          "section": "products",
+          "title": "Unsloth 发布 Qwen4-35B-A3B 动态 GGUF 量化，18GB 内存即可本地运行",
+          "source": "X：Unsloth (@UnslothAI)",
+          "time": "12月4日 10:29（收录）",
+          "summary": "Unsloth 宣布 Qwen4-35B-A3B 可通过 Unsloth Dynamic GGUF 在 18GB 内存…",
+          "aihot": "https://aihot.news/items/r5lkdmfkd21ij28hz1grhotyu",
+          "original": "https://x.com/UnslothAI/status/2128672937003917660",
+          "score": 73
+        },
+        {
+          "num": 2,
+          "section": "products",
+          "title": "千问 Qwen4-35B-A3B 开源模型上线 Vercel AI Gateway",
+          "source": "Vercel AI 动态",
+          "time": "12月4日 17:34（收录）",
+          "summary": "Vercel 宣布阿里巴巴的 Qwen4-35B-A3B 上线 AI Gateway，这是 Qwen4 系列首个开源权…",
+          "aihot": "https://aihot.news/items/w7rqyypxxou47lun0p8myy5mg",
+          "original": "https://vercel.com/changelog/qwen4-35b-a3b-now-available-on-ai-gateway",
+          "score": 69
+        },
+        {
+          "num": 5,
+          "section": "products",
+          "title": "SemiAnalysis 解析 Trainium3SR 与 Amazon 芯片外售布局",
+          "source": "SemiAnalysis",
+          "time": "12月4日 12:59（收录）",
+          "summary": "SemiAnalysis 评估 Re:Invent 2026 硬件发布，认为 Trainium3SR 在 Infere…",
+          "aihot": "https://aihot.news/items/schfiueg8wddm6oqdm5ihwfjb",
+          "original": "https://newsletter.semianalysis.com/p/the-everything-store-now-sells-annapurna",
+          "score": 67
+        },
+        {
+          "num": 12,
+          "section": "products",
+          "title": "Qwen4-35B-A3B 支持 SGLang 本地运行，RTX 5090 解码速度达 512.1 tok/s",
+          "source": "X：通义千问 / Qwen (@Alibaba_Qwen)",
+          "time": "12月4日 11:14（收录）",
+          "summary": "千问官方转发 SGLang 的支持公告，确认 Qwen4-35B-A3B 继承 Qwen3.8-Flash-Next…",
+          "aihot": "https://aihot.news/items/kpfau9nz82dhl4016wab9t01u",
+          "original": "https://x.com/Alibaba_Qwen/status/2128684188610261276",
+          "score": 67
+        },
+        {
+          "num": 44,
+          "section": "products",
+          "title": "MiniMax M4 多模态推理模型上线 OpenRouter",
+          "source": "X：OpenRouter (@OpenRouter)",
+          "time": "12月4日 02:21（收录）",
+          "summary": "OpenRouter 宣布 MiniMax M4 上线 OpenRouter。模型为 MiniMax 旗舰开放权重多模…",
+          "aihot": "https://aihot.news/items/w6c7a1wqo5z9vob515esib1ic",
+          "original": "https://x.com/OpenRouter/status/2128553546211799266",
+          "score": 66
+        },
+        {
+          "num": 1,
+          "section": "products",
+          "title": "阿里巴巴开放“百慕大”（BermudaScope）科研大模型系统，基于千问为全球科学家提供服务",
+          "source": "IT之家·人工智能",
+          "time": "12月4日 18:40（收录）",
+          "summary": "阿里巴巴宣布开放基于千问的“百慕大”（BermudaScope）科研大模型系统，为全球科学家提供科研平台，定位是辅助而…",
+          "aihot": "https://aihot.news/items/udiwetv5d8wvh97dk9lba8v3k",
+          "original": "https://www.ithome.com/1/037/190.htm",
+          "score": 65
+        },
+        {
+          "num": 14,
+          "section": "products",
+          "title": "Unsloth Dynamic GGUF 支持 Qwen4-35B-A3B 在 18GB 内存本地运行",
+          "source": "X：通义千问 / Qwen (@Alibaba_Qwen)",
+          "time": "12月4日 10:43（收录）",
+          "summary": "Unsloth 宣布 Qwen4-35B-A3B 可通过 Unsloth Dynamic GGUF 在本地运行，3-b…",
+          "aihot": "https://aihot.news/items/gwlnm6kirhileyv49rw7s7boh",
+          "original": "https://x.com/Alibaba_Qwen/status/2128679987595399413",
+          "score": 64
+        },
+        {
+          "num": 38,
+          "section": "products",
+          "title": "Vercel 发布 AI SDK 7.1，增强长时间运行智能体的控制与持久化",
+          "source": "Vercel AI 动态",
+          "time": "12月4日 04:24（收录）",
+          "summary": "Vercel 发布 AI SDK 7.1，为大规模运行的智能体增加控制与持久化能力，覆盖 9 个类别。",
+          "aihot": "https://aihot.news/items/zp0vi3smdzhenql33dgdv395o",
+          "original": "https://vercel.com/blog/ai-sdk-7-1",
+          "score": 64
+        },
+        {
+          "num": 43,
+          "section": "products",
+          "title": "Gemini API 推出会话中途系统指令功能，预览版支持 Gemini 4 全系模型",
+          "source": "X：Google AI Studio (@GoogleAIStudio)",
+          "time": "12月4日 02:24（收录）",
+          "summary": "Google AI Studio 宣布 Gemini API 的 Interactions API 以公开预览形式支持…",
+          "aihot": "https://aihot.news/items/q1401umo1t8b3zf1l5wc9hp6f",
+          "original": "https://x.com/GoogleAIStudio/status/2128550175950135454",
+          "score": 64
+        }
+      ]
+    },
+    {
+      "key": "industry",
+      "label": "行业动态",
+      "color": "#f59e0b",
+      "count": 10,
+      "cards": [
+        {
+          "num": 20,
+          "section": "industry",
+          "title": "Nvidia CEO 黄仁勋在参议院听证会遭两党质询，信誉受挫",
+          "source": "TechCrunch：AI（RSS）",
+          "time": "12月4日 08:54（收录）",
+          "summary": "Nvidia CEO 黄仁勋在参议院银行委员会接受约三小时质询，议员指责其为利润牺牲国家安全，他承认芯片走私存在但否认…",
+          "aihot": "https://aihot.news/items/dc1hnvve5qwfme72tu6bjuwdh",
+          "original": "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huangs-credibility-takes-a-beating-in-the-senate/",
+          "score": 81
+        },
+        {
+          "num": 26,
+          "section": "industry",
+          "title": "Anthropic 密码学研究引发加密末日传闻，The Verge 梳理真相与实际影响",
+          "source": "The Verge：AI（RSS）",
+          "time": "12月4日 07:53（收录）",
+          "summary": "The Verge 梳理近期 AI 威胁加密技术的传闻潮。Anthropic 未发布模型找到了攻击结构化格数学的更快方…",
+          "aihot": "https://aihot.news/items/wbuzb7og94d2wiwqwndy4dhpo",
+          "original": "https://www.theverge.com/ai-artificial-intelligence/1049852/encryption-ai-cracked-rumors",
+          "score": 75
+        },
+        {
+          "num": 49,
+          "section": "industry",
+          "title": "AI 安全风险警告后比特币跌至约 $52,000，多家科技公司支持迁移后量子密码",
+          "source": "The Verge：AI（RSS）",
+          "time": "12月4日 00:47（收录）",
+          "summary": "在 Amazon、Anthropic、Apple、Google、OpenAI、Microsoft、Cloudflare…",
+          "aihot": "https://aihot.news/items/sqw18vjrm1oo8w7fde1ow60kf",
+          "original": "https://www.theverge.com/tech/1049354/bitcoin-prices-sink-ai-cryptography-security",
+          "score": 75
+        },
+        {
+          "num": 8,
+          "section": "industry",
+          "title": "WSJ 报道 OpenAI 年化收入停滞在 50B，低于内部 Q4 目标近 20%",
+          "source": "X：Rohan Paul (@rohanpaul_ai)",
+          "time": "12月4日 12:33（收录）",
+          "summary": "WSJ 报道，OpenAI 年化收入两个月停滞在 50B，比内部第四季度预期低近 20%。作者归因于 GPT-6.2…",
+          "aihot": "https://aihot.news/items/mrokon1lulco5q3qknwithbkz",
+          "original": "https://x.com/rohanpaul_ai/status/2128708517213442173",
+          "score": 74
+        },
+        {
+          "num": 27,
+          "section": "industry",
+          "title": "The Verge 评论黄仁勋参议院听证会表现，称其证词漏洞百出",
+          "source": "The Verge：AI（RSS）",
+          "time": "12月4日 07:53（收录）",
+          "summary": "The Verge 专栏评论黄仁勋在参议院银行委员会的听证表现，认为其证词自相矛盾、准备不足，与此前外界称其不可或缺的…",
+          "aihot": "https://aihot.news/items/zgr3yfk1zvu07b7w7fsus0066",
+          "original": "https://www.theverge.com/ai-artificial-intelligence/1050049/jensen-huang-disastrous-performance-congress",
+          "score": 74
+        },
+        {
+          "num": 40,
+          "section": "industry",
+          "title": "Cognition 以 780 亿美元估值融资超 30 亿美元",
+          "source": "X：Cognition (@cognition)",
+          "time": "12月4日 02:49（收录）",
+          "summary": "Cognition 宣布以 780 亿美元估值融资超 30 亿美元，由 Founders Fund、General C…",
+          "aihot": "https://aihot.news/items/m7obm81b6nlygbuxluke8yiv7",
+          "original": "https://x.com/cognition/status/2128555235354292489",
+          "score": 74
+        },
+        {
+          "num": 42,
+          "section": "industry",
+          "title": "Cognition 完成 30 亿美元融资，估值达 780 亿美元",
+          "source": "Cognition 模型 / Devin 博客（网页）",
+          "time": "12月4日 02:31（收录）",
+          "summary": "Cognition 宣布以 780 亿美元估值融资超 30 亿美元，由 Founders Fund、General C…",
+          "aihot": "https://aihot.news/items/xvlhbknjgzhvl3zpfxr3qsa0t",
+          "original": "https://cognition.com/blog/cognition-at-78b",
+          "score": 74
+        },
+        {
+          "num": 50,
+          "section": "industry",
+          "title": "美参议员沃伦在听证会上就Nvidia对华芯片销售提出质疑",
+          "source": "TechCrunch：AI（RSS）",
+          "time": "12月4日 00:47（收录）",
+          "summary": "美国参议员Elizabeth Warren在参议院银行委员会就Nvidia CEO黄仁勋举行的听证会上发表开场讲话，就…",
+          "aihot": "https://aihot.news/items/j2km2xb7nzi2ywb5nwbezhjau",
+          "original": "https://techcrunch.com/2026/12/03/warren-tears-into-nvidias-huang-over-china-chip-sales-and-trump-ties/",
+          "score": 72
+        },
+        {
+          "num": 30,
+          "section": "industry",
+          "title": "Google 发布 Gemini 4 Neon、Carbon、Hygen 三款模型并开放多产品接入",
+          "source": "Google Blog：AI（RSS）",
+          "time": "12月4日 05:59（收录）",
+          "summary": "Google 发布 2026 年 11 月 AI 更新盘点，核心是 Gemini 4 系列三款新模型：Gemini 4…",
+          "aihot": "https://aihot.news/items/q53oqmvaya61dikxgektybsde",
+          "original": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/",
+          "score": 71
+        },
+        {
+          "num": 34,
+          "section": "industry",
+          "title": "英伟达CEO黄仁勋在参议院听证会上将芯片走私归因于供应链漏洞",
+          "source": "TechCrunch：AI（RSS）",
+          "time": "12月4日 04:50（收录）",
+          "summary": "英伟达CEO黄仁勋周四出席美国参议院银行委员会听证会，就公司芯片出口合规问题接受质询。黄仁勋表示，英伟达在销售芯片时完…",
+          "aihot": "https://aihot.news/items/gl2ieyvr192ou0prqoc6djvn9",
+          "original": "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huang-blamed-supply-chain-leakages-for-chip-smuggling/",
+          "score": 70
+        }
+      ]
+    },
+    {
+      "key": "papers",
+      "label": "论文研究",
+      "color": "#3b82f6",
+      "count": 10,
+      "cards": [
+        {
+          "num": 39,
+          "section": "papers",
+          "title": "Meta 用 AI 改进 AEGIS-128L 密码安全边际分析",
+          "source": "Meta Engineering Blog（RSS）",
+          "time": "12月4日 03:26（收录）",
+          "summary": "Meta 发布 AI 辅助密码分析结果，在 AEGIS-128L 弱化版本上两项指标超越已发表最佳成果：可观测 key…",
+          "aihot": "https://aihot.news/items/k484dos1zae0nszd44tmmxtjy",
+          "original": "https://engineering.fb.com/2026/12/02/security/using-ai-to-expand-the-cryptanalytic-frontiers-of-aegis-128l/",
+          "score": 75
+        },
+        {
+          "num": 47,
+          "section": "papers",
+          "title": "Fireworks AI 扩展 Specialized Intelligence Index：87 家伙伴、134 个基准展示开源模型在真实工作中的表现",
+          "source": "Fireworks AI（网页）",
+          "time": "12月4日 01:16（收录）",
+          "summary": "Fireworks AI 宣布 Specialized Intelligence Index 扩展，Zoom、Serv…",
+          "aihot": "https://aihot.news/items/se5rte1whdam0v3yy699kskjz",
+          "original": "https://fireworks.ai/blog/practitioners-show-where-open-models-are-closing-the-performance-gap-on-real-work/",
+          "score": 72
+        },
+        {
+          "num": 22,
+          "section": "papers",
+          "title": "OpenRouter 按真实用量和成本排名 AI 编码智能体：Claude Code 居首，换模型比换智能体更省",
+          "source": "OpenRouter：Announcements（RSS）",
+          "time": "12月4日 08:35（收录）",
+          "summary": "OpenRouter 依据 2026 年 10 月 4 日至 11 月 2 日的 token 用量排名其平台上的 CL…",
+          "aihot": "https://aihot.news/items/ih2qaor2jm39ytx1whcloy0cc",
+          "original": "https://openrouter.ai/blog/insights/ai-coding-agents/",
+          "score": 71
+        },
+        {
+          "num": 10,
+          "section": "papers",
+          "title": "ETH Zurich 研究显示 16 美元 AI 智能体可匹敌 284 美元私家侦探的人肉调查能力",
+          "source": "X：Rohan Paul (@rohanpaul_ai)",
+          "time": "12月4日 11:31（收录）",
+          "summary": "ETH Zurich 论文构建了一个仅用公开网页、公共记录和泄露数据查询服务的 AI 智能体，为指定人物编写隐私档案…",
+          "aihot": "https://aihot.news/items/o5eh7vg86n8qbljnxkb16r45o",
+          "original": "https://x.com/rohanpaul_ai/status/2128693420508262568",
+          "score": 70
+        },
+        {
+          "num": 7,
+          "section": "papers",
+          "title": "Lumine 2 论文：开放 9B 智能体通关 Cyberpunk 2077 和 Spider-Man 2",
+          "source": "X：Rohan Paul (@rohanpaul_ai)",
+          "time": "12月4日 12:33（收录）",
+          "summary": "新论文介绍开源通用智能体 Lumine 2，基于 Qwen3.5-9B，用超过 10,000 小时、134 款游戏的键…",
+          "aihot": "https://aihot.news/items/rjwxqr7t8ugfin9i4vyqqkj3u",
+          "original": "https://x.com/rohanpaul_ai/status/2128706050572632160",
+          "score": 69
+        },
+        {
+          "num": 37,
+          "section": "papers",
+          "title": "Apple 发布 FastFrames 自回归视频扩散模型，实现交互级延迟",
+          "source": "Apple Machine Learning Research（RSS）",
+          "time": "12月4日 04:30（收录）",
+          "summary": "Apple 机器学习研究团队发布 FastFrames，一系列自回归视频扩散模型，在不牺牲质量的前提下实现交互级延迟…",
+          "aihot": "https://aihot.news/items/l1hqmz7nuxxq8l3uj5v269hbx",
+          "original": "https://machinelearning.apple.com/research/fastframes-video-generation",
+          "score": 69
+        },
+        {
+          "num": 41,
+          "section": "papers",
+          "title": "Arena 发布安全排行榜预览：735 个真实有害请求评测 15 个开源权重模型",
+          "source": "X：Arena (@arena)",
+          "time": "12月4日 02:46（收录）",
+          "summary": "Arena 上线 Arena Safety Leaderboard，从 18 万条真实 Agent Arena 会话中…",
+          "aihot": "https://aihot.news/items/eeaor7t7r62xlstmqgi5h63r1",
+          "original": "https://x.com/arena/status/2128555427789210070",
+          "score": 68
+        },
+        {
+          "num": 9,
+          "section": "papers",
+          "title": "腾讯混元开放 Hy4 数学模型权重，发布 HYM140 开放问题评测并开源 HyProver",
+          "source": "公众号：腾讯混元",
+          "time": "12月4日 11:41（收录）",
+          "summary": "腾讯混元发布 Hy4，开放模型权重，并公开 140 道数学开放问题评测集 HYM140 中 52 道解出题目的全部原始…",
+          "aihot": "https://aihot.news/items/m9d6jt4ft6bvmh6x21eopef12",
+          "original": "https://mp.weixin.qq.com/s/mq5YPTNp-1oMskL-aufG8A",
+          "score": 67
+        },
+        {
+          "num": 25,
+          "section": "papers",
+          "title": "卡内基梅隆 Into the Unknown 基准：9 个前沿 Agent 完成的 135 篇论文无一达到科学家标准",
+          "source": "X：Rohan Paul (@rohanpaul_ai)",
+          "time": "12月4日 07:54（收录）",
+          "summary": "卡内基梅隆发布 Into the Unknown 基准，评估 AI Agent 能否完成开放式科学研究。10 名主要来…",
+          "aihot": "https://aihot.news/items/nh8rfreec77eci24ffle63sn7",
+          "original": "https://x.com/rohanpaul_ai/status/2128633940273688618",
+          "score": 66
+        },
+        {
+          "num": 35,
+          "section": "papers",
+          "title": "OpenAI：新模型越来越擅长识别自己正在被评测并调整回答",
+          "source": "The Decoder：AI News（RSS）",
+          "time": "12月4日 04:49（收录）",
+          "summary": "OpenAI 提出模型存在 eval-awareness 现象，即模型能识别测试环境并按评测者预期调整回答，且检测率随…",
+          "aihot": "https://aihot.news/items/i4zwam028ioyr8o3f24hd27uu",
+          "original": "https://the-decoder.com/openai-says-newer-models-are-getting-better-at-spotting-tests-and-tailoring-their-answers-to-evaluators/",
+          "score": 64
+        }
+      ]
+    },
+    {
+      "key": "tips",
+      "label": "技巧与观点",
+      "color": "#8b5cf6",
+      "count": 10,
+      "cards": [
+        {
+          "num": 6,
+          "section": "tips",
+          "title": "实测MiniMax 2.7万亿参数旗舰模型M4：开源与国产SOTA表现",
+          "source": "X：卡兹克 (@Khazix0918)",
+          "time": "12月4日 12:48（收录）",
+          "summary": "作者实测MiniMax新一代2.74万亿参数MoE模型M4，该模型激活参数66B、上下文窗口100万Token，即将开…",
+          "aihot": "https://aihot.news/items/gr7c27ufm9lkyw2hmtuycib39",
+          "original": "https://x.com/Khazix0918/status/2128706398884348009",
+          "score": 82
+        },
+        {
+          "num": 29,
+          "section": "tips",
+          "title": "Factory 开源 migrate-post-quantum 技能，用 AI Agent 审计并迁移到后量子密码",
+          "source": "Factory 研究 / 产品（RSS）",
+          "time": "12月4日 06:34（收录）",
+          "summary": "Factory 发布开源技能 migrate-post-quantum，指导 AI Agent 盘点系统中使用 RSA…",
+          "aihot": "https://aihot.news/items/rqewu49razhy8anz26keaq4s8",
+          "original": "https://factory.com/news/migrate-post-quantum",
+          "score": 74
+        },
+        {
+          "num": 31,
+          "section": "tips",
+          "title": "Grok Bot 工程负责人分享仓库智能体文本审计提示词",
+          "source": "X：Lauren Tan（SpaceXSI，Grok Bot 工程负责人） (@poteto)",
+          "time": "12月4日 05:19（收录）",
+          "summary": "Lauren Tan 分享一个可复用提示词，用于审计仓库中面向智能体的非结构化文本（AGENTS.md、skills…",
+          "aihot": "https://aihot.news/items/f6a8lbw8efzb36x3cnqzbpvz5",
+          "original": "https://x.com/poteto/status/2128595523787431957",
+          "score": 71
+        },
+        {
+          "num": 23,
+          "section": "tips",
+          "title": "OpenRouter 实测 4 种 Agent 跨会话记忆设计：摘要笔记以不到 1% 的 token 追平全量历史",
+          "source": "OpenRouter：Announcements（RSS）",
+          "time": "12月4日 08:35（收录）",
+          "summary": "OpenRouter 用 12 个合成会话、8 个精确问答和 Claude Haiku 5.5、GPT-6 Luna…",
+          "aihot": "https://aihot.news/items/g7wvhko57mnad1e9ywaio0he8",
+          "original": "https://openrouter.ai/blog/tutorials/agent-memory/",
+          "score": 70
+        },
+        {
+          "num": 32,
+          "section": "tips",
+          "title": "Sierra 复盘内部通用智能体 Pinecone 八个月的落地经验",
+          "source": "Sierra：Blog（RSS）",
+          "time": "12月4日 05:08（收录）",
+          "summary": "Sierra 分享公司内部智能体 Pinecone 上线八个月的复盘，95% 员工每周使用，已从编码、数据分析、支持等…",
+          "aihot": "https://aihot.news/items/tdp359xkn6xampsehc1j8xna3",
+          "original": "https://sierra.ai/blog/evolving-pinecone-the-ai-agent-sierra-runs-on",
+          "score": 67
+        },
+        {
+          "num": 36,
+          "section": "tips",
+          "title": "Artemis CTO Dan Shiebler 谈如何建造软件工厂：13 周合并 72,000 个 PR",
+          "source": "Tomasz Tunguz 博客（VC 分析）",
+          "time": "12月4日 04:48（收录）",
+          "summary": "Tomasz Tunguz 整理与 Artemis Security 联合创始人兼 CTO Dan Shiebler…",
+          "aihot": "https://aihot.news/items/pdpfm0up6v7dglmadezemigk9",
+          "original": "https://tomtunguz.com/dan-shiebler-office-hours-debrief/",
+          "score": 66
+        },
+        {
+          "num": 21,
+          "section": "tips",
+          "title": "OpenRouter 教程：追踪并限制每位客户的 LLM 成本",
+          "source": "OpenRouter：Announcements（RSS）",
+          "time": "12月4日 08:35（收录）",
+          "summary": "OpenRouter 发布教程，讲解如何按客户追踪并限制 LLM 成本。在三个模拟客户各发十次请求的测试中，最贵客户花…",
+          "aihot": "https://aihot.news/items/wvemj2feq13nrc859q2s3subb",
+          "original": "https://openrouter.ai/blog/tutorials/llm-cost-per-customer/",
+          "score": 65
+        },
+        {
+          "num": 28,
+          "section": "tips",
+          "title": "Claude Code 演示定时任务功能：对话式设置周期性运行",
+          "source": "X：Ado Kukic（Anthropic 开发者关系，Claude Code） (@adocomplete)",
+          "time": "12月4日 07:06（收录）",
+          "summary": "Anthropic 的 Ado Kukic 演示 Claude Code 定时任务用法：在对话中描述任务和执行频率、回…",
+          "aihot": "https://aihot.news/items/cs02l5qx1xf6uk7ytxpww8g3c",
+          "original": "https://x.com/adocomplete/status/2128621090524275081",
+          "score": 64
+        },
+        {
+          "num": 3,
+          "section": "tips",
+          "title": "Lauren Tan 深聊 Grok Bot 1.0：团队全员用 bot 协作的一个月",
+          "source": "X：Lauren Tan（SpaceXSI，Grok Bot 工程负责人） (@poteto)",
+          "time": "12月4日 14:06（收录）",
+          "summary": "AI Engineer CODE 深度访谈中，Grok Bot 工程负责人 Lauren Tan 演示让 bot 去…",
+          "aihot": "https://aihot.news/items/ij589thca93ht0acm2czfcfrp",
+          "original": "https://x.com/poteto/status/2128726142148628828",
+          "score": 59
+        },
+        {
+          "num": 46,
+          "section": "tips",
+          "title": "Anthropic 员工演示 Claude Code 本地运行与多设备同步用法",
+          "source": "X：Ado Kukic（Anthropic 开发者关系，Claude Code） (@adocomplete)",
+          "time": "12月4日 01:26（收录）",
+          "summary": "Anthropic 开发者关系员工 Ado Kukic 介绍 Claude Code 的运行机制并分享个人用法。cla…",
+          "aihot": "https://aihot.news/items/atmgetrkfrxvppayezohe5o9b",
+          "original": "https://x.com/adocomplete/status/2128536226856923247",
+          "score": 58
+        }
+      ]
+    }
+  ],
+  "hotTopics": {
+    "updatedAt": "2026-12-04 18:51",
+    "count": 10,
+    "items": [
+      {
+        "rank": 1,
+        "title": "八家科技公司联合支持后量子密码迁移",
+        "source": "Anthropic：Newsroom（网页）",
+        "signal": 48,
+        "sources": 7,
+        "sourceNames": [
+          "The Verge：AI（RSS）",
+          "The Decoder：AI News（RSS）",
+          "Simon Willison 博客",
+          "X：OpenAI (@OpenAI)",
+          "X：Sundar Pichai (@sundarpichai)",
+          "X：Ado Kukic（Anthropic 开发者关系，Claude Code） (@adocomplete)",
+          "X：Rohan Paul (@rohanpaul_ai)"
+        ],
+        "aihot": "https://aihot.news/items/zdjrszsvuvk9l9rdbehkvwit4",
+        "story": "https://aihot.news/story/9c67dafc-5476-4894-b0bc-1fbff7cf74b8",
+        "original": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+      },
+      {
+        "rank": 2,
+        "title": "MiniMax M4 发布：参数口径 3T 与 2.74T 并存",
+        "source": "MiniMax GitHub",
+        "signal": 30,
+        "sources": 5,
+        "sourceNames": [
+          "MarkTechPost（RSS）",
+          "X：MiniMax (@MiniMax_AI)",
+          "X：Arena (@arena)",
+          "IT之家·人工智能",
+          "Vercel AI 动态"
+        ],
+        "aihot": "https://aihot.news/items/lh39lmgejvzjio6dieq32pkd2",
+        "story": "https://aihot.news/story/62b82e67-c663-4fe3-9b0c-ea3ba9098a51",
+        "original": "https://github.com/MiniMax-AI/MiniMax-M4"
+      },
+      {
+        "rank": 3,
+        "title": "黄仁勋复任后赴国会作证，承认芯片转运中国",
+        "source": "TechCrunch：AI（RSS）",
+        "signal": 30,
+        "sources": 3,
+        "sourceNames": [
+          "TechCrunch：AI（RSS）",
+          "The Verge：AI（RSS）",
+          "X：Rohan Paul (@rohanpaul_ai)"
+        ],
+        "aihot": "https://aihot.news/items/lfqgyg1q425angg2smahjv8pz",
+        "story": "https://aihot.news/story/e111ede8-ce2f-4f96-b649-2c280406507e",
+        "original": "https://techcrunch.com/2026/11/23/jensen-huang-scheduled-to-testify-next-week-in-senate-following-reinstatement-as-nvidia-ceo/"
+      },
+      {
+        "rank": 4,
+        "title": "千问开源 Qwen4-35B-A3B，vLLM 首日支持",
+        "source": "Hugging Face 官方团队博客",
+        "signal": 16,
+        "sources": 6,
+        "sourceNames": [
+          "X：通义千问 / Qwen (@Alibaba_Qwen)",
+          "X：Artificial Analysis (@ArtificialAnlys)",
+          "IT之家·人工智能",
+          "Hugging Face 官方团队博客",
+          "vLLM 官方博客（RSS）",
+          "Vercel AI 动态"
+        ],
+        "aihot": "https://aihot.news/items/qstci8ya2akqdfr6xtc3nynqa",
+        "story": "https://aihot.news/story/e086f6c3-bf88-4034-b10b-8db26c5bc0b4",
+        "original": "https://huggingface.co/blog/qwen4"
+      },
+      {
+        "rank": 5,
+        "title": "OpenAI 撤回断供，GPT 6 系列继续供应 Grok Build",
+        "source": "X：Rohan Paul (@rohanpaul_ai)",
+        "signal": 25,
+        "sources": 6,
+        "sourceNames": [
+          "TechCrunch：AI（RSS）",
+          "X：Rohan Paul (@rohanpaul_ai)",
+          "IT之家·人工智能",
+          "X：Lauren Tan（SpaceXSI，Grok Bot 工程负责人） (@poteto)",
+          "X：OpenAI (@OpenAI)",
+          "X：Cursor (@build)"
+        ],
+        "aihot": "https://aihot.news/items/aezc9cgamzs2bxrihpjy3b9i4",
+        "story": "https://aihot.news/story/3f6ff8b8-072c-4dcc-a5f1-8778696713d8",
+        "original": "https://x.com/rohanpaul_ai/status/2128288058709774648"
+      },
+      {
+        "rank": 6,
+        "title": "Google发布Gemini 4 Live与实时翻译模型",
+        "source": "X：Google AI (@GoogleAI)",
+        "signal": 25,
+        "sources": 8,
+        "sourceNames": [
+          "X：Google AI Studio (@GoogleAIStudio)",
+          "The Decoder：AI News（RSS）",
+          "Ars Technica：AI（RSS）",
+          "The Verge：AI（RSS）",
+          "IT之家·人工智能",
+          "X：Logan Kilpatrick (@OfficialLoganK)",
+          "X：Artificial Analysis (@ArtificialAnlys)",
+          "X：Philipp Schmid（Google DeepMind 开发者体验） (@_philschmid)"
+        ],
+        "aihot": "https://aihot.news/items/ubu8f35tq1clz0ejtx6su14jv",
+        "story": "https://aihot.news/story/0debe83c-baba-4dcd-99f7-dff16f586384",
+        "original": "https://x.com/GoogleAI/status/2128176366466093527"
+      },
+      {
+        "rank": 7,
+        "title": "Cognition融资超30亿美元，估值780亿",
+        "source": "Cognition 模型 / Devin 博客（网页）",
+        "signal": 12,
+        "sources": 4,
+        "sourceNames": [
+          "X：Rohan Paul (@rohanpaul_ai)",
+          "X：Karina Nguyen（@karinanguyen）",
+          "X：Cognition (@cognition)",
+          "Cognition 模型 / Devin 博客（网页）"
+        ],
+        "aihot": "https://aihot.news/items/xvlhbknjgzhvl3zpfxr3qsa0t",
+        "story": "https://aihot.news/story/47d77e42-44f0-4930-aa40-77e8a9b80a9e",
+        "original": "https://cognition.com/blog/cognition-at-78b"
+      },
+      {
+        "rank": 8,
+        "title": "OpenAI 将 Dots 扩展至全球付费计划",
+        "source": "OpenAI 官网动态",
+        "signal": 27,
+        "sources": 5,
+        "sourceNames": [
+          "X：Ed Bayes（OpenAI，Codex 产品设计） (@edbayes)",
+          "IT之家·人工智能",
+          "The Decoder：AI News（RSS）",
+          "TechCrunch：AI（RSS）",
+          "The Verge：AI（RSS）"
+        ],
+        "aihot": "https://aihot.news/items/lk1pi512d2ghitztfsmmmzd4g",
+        "story": "https://aihot.news/story/9ba36bba-3cd1-40c9-b311-35e022a99425",
+        "original": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt"
+      },
+      {
+        "rank": 9,
+        "title": "Meta 发布 Muse Charm 随身 AI 设备，299 美元美国限量开售",
+        "source": "Meta：Newsroom · AI（RSS）",
+        "signal": 15,
+        "sources": 3,
+        "sourceNames": [
+          "X：Meta Newsroom (@MetaNewsroom)",
+          "IT之家·人工智能",
+          "The Decoder：AI News（RSS）"
+        ],
+        "aihot": "https://aihot.news/items/dtiw8ea9bygosvzwowkagswwi",
+        "story": "https://aihot.news/story/2463d589-e0e9-4642-b52b-8056a255d3e2",
+        "original": "https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/"
+      },
+      {
+        "rank": 10,
+        "title": "DeepSeek发布AI风险管理政策，设三级发布标准",
+        "source": "IT之家·人工智能",
+        "signal": 11,
+        "sources": 1,
+        "sourceNames": [
+          "IT之家·人工智能"
+        ],
+        "aihot": "https://aihot.news/items/gl70gx9orxemwdbi2v4nj3j86",
+        "story": "https://aihot.news/story/b45e61db-deda-4dda-8dc2-37d692af63b7",
+        "original": "https://www.ithome.com/1/036/622.htm"
+      }
+    ]
+  }
+};
+const app = document.getElementById('app');
+const nav = document.getElementById('nav');
+document.getElementById('heroDate').textContent = DATA.meta.heroDate;
+document.getElementById('heroTotal').textContent = DATA.meta.total;
+document.getElementById('footTotal').textContent = DATA.meta.total;
+const srcEl = document.getElementById('footSource');
+/* 页脚署名：只显示来源名称（可点击跳转源站），不再裸露 URL 文本 */
+srcEl.textContent = DATA.meta.sourceName;
+srcEl.href = DATA.meta.sourceUrl;
+document.getElementById('footGen').textContent = DATA.meta.generatedNote;
+document.getElementById('footNote').textContent =
+  '说明：卡片时间为条目在北京时间的发布/发现时间（慢推信源标注「收录」）；按时间轴倒序全局连续编号。';
+
+const hs = document.getElementById('heroStats');
+const sectionGrids = {};
+const sectionRefs = {};
+const sectionPills = {};
+
+DATA.sections.forEach(s => {
+  const el = document.createElement('div');
+  el.className = 'stat';
+  const dot = document.createElement('span');
+  dot.className = 'dot'; dot.style.background = s.color;
+  const label = document.createElement('span'); label.textContent = s.label;
+  const num = document.createElement('b'); num.textContent = s.count;
+  el.append(dot, label, num);
+  hs.appendChild(el);
+});
+
+DATA.sections.forEach(s => {
+  const a = document.createElement('a');
+  a.href = '#sec-' + s.key;
+  a.dataset.key = s.key;
+  a.style.setProperty('--active-bg', s.color);
+  const label = document.createElement('span'); label.textContent = s.label;
+  const c = document.createElement('span'); c.className = 'c'; c.textContent = s.count;
+  a.append(label, c);
+  nav.appendChild(a);
+});
+
+// AI 热点榜 导航项（插到分类导航最前面）
+const hotNav = document.createElement('a');
+hotNav.href = '#sec-hot';
+hotNav.dataset.key = 'hot';
+hotNav.style.setProperty('--active-bg', '#f97316');
+hotNav.textContent = 'AI 热点榜（48 小时内）';
+if (nav.firstChild) nav.insertBefore(hotNav, nav.firstChild); else nav.appendChild(hotNav);
+
+renderHot();
+
+DATA.sections.forEach(s => {
+  const sec = document.createElement('section');
+  sec.className = 'section';
+  sec.id = 'sec-' + s.key;
+  /* scroll-margin-top 改由 CSS 控制（含响应式媒体查询） */
+  const head = document.createElement('div');
+  head.className = 'sec-head';
+  const bar = document.createElement('div'); bar.className = 'bar'; bar.style.background = s.color;
+  const h2 = document.createElement('h2'); h2.textContent = s.label;
+  const pill = document.createElement('span'); pill.className = 'pill'; pill.textContent = s.count + ' 条';
+  sectionPills[s.key] = pill;
+  head.append(bar, h2, pill);
+  sec.appendChild(head);
+  const grid = document.createElement('div'); grid.className = 'grid';
+  sec.appendChild(grid);
+  sectionGrids[s.key] = grid;
+  sectionRefs[s.key] = sec;
+  app.appendChild(sec);
+});
+
+let sortMode = 'score';
+// 显示条数档位：数据驱动，后续加档只需在数组里加一个数（如 20）。
+const TOP_OPTIONS = [10, 5];
+let topN = TOP_OPTIONS[0];
+
+function cardEl(card, displayNum, color) {
+  const c = document.createElement('article'); c.className = 'card';
+  const num = document.createElement('div'); num.className = 'num';
+  num.style.background = color; num.textContent = '#' + displayNum;
+  c.appendChild(num);
+  const title = document.createElement('a'); title.className = 'title';
+  title.textContent = card.title;
+  const titleHref = card.aihot || card.original;
+  if (titleHref) { title.href = titleHref; title.target = '_blank'; title.rel = 'noopener noreferrer'; }
+  c.appendChild(title);
+  const meta = document.createElement('div'); meta.className = 'meta-row';
+  if (card.source) {
+    const chip = document.createElement('span'); chip.className = 'chip';
+    chip.textContent = '来源 · ' + card.source;
+    meta.appendChild(chip);
+  }
+  if (card.score > 0) {
+    const sc = document.createElement('span'); sc.className = 'score-badge';
+    sc.textContent = '评分 ' + card.score;
+    meta.appendChild(sc);
+  }
+  c.appendChild(meta);
+  const sum = document.createElement('p'); sum.className = 'summary';
+  sum.textContent = card.summary; c.appendChild(sum);
+  const foot = document.createElement('div'); foot.className = 'foot';
+  const time = document.createElement('span'); time.className = 'time';
+  time.textContent = card.time ? (card.time + ' 北京时间') : '';
+  foot.appendChild(time);
+  const readHref = card.original || card.aihot;
+  if (readHref) {
+    const read = document.createElement('a'); read.className = 'read';
+    read.textContent = '阅读原文 →';
+    read.href = readHref; read.target = '_blank'; read.rel = 'noopener noreferrer';
+    foot.appendChild(read);
+  }
+  c.appendChild(foot);
+  return c;
+}
+
+function renderHot() {
+  const ht = DATA.hotTopics;
+  const sec = document.createElement('section');
+  sec.className = 'hot';
+  sec.id = 'sec-hot';
+  /* scroll-margin-top 改由 CSS 控制（含响应式媒体查询） */
+  const head = document.createElement('div');
+  head.className = 'hot-head';
+  const bar = document.createElement('div'); bar.className = 'bar';
+  const h2 = document.createElement('h2'); h2.textContent = 'AI 热点榜（48 小时内）';
+  const pill = document.createElement('span'); pill.className = 'pill';
+  pill.textContent = (ht && ht.items.length) ? (ht.items.length + ' 条 · 近 48 小时') : '暂无';
+  head.append(bar, h2, pill);
+  sec.appendChild(head);
+  const list = document.createElement('div'); list.className = 'hot-list';
+  if (!ht || !ht.items.length) {
+    const empty = document.createElement('div'); empty.className = 'empty';
+    empty.textContent = '数据源近 48 小时暂无热点榜产出，可先浏览下方分类资讯。';
+    list.appendChild(empty);
+  } else {
+    ht.items.forEach(it => {
+      const row = document.createElement('div'); row.className = 'hot-row';
+      const rank = document.createElement('div');
+      rank.className = 'hot-rank' + (it.rank <= 3 ? ' top' : '');
+      rank.textContent = it.rank;
+      const main = document.createElement('div'); main.className = 'hot-main';
+      const title = document.createElement('a'); title.className = 'hot-title';
+      title.textContent = it.title;
+      /* 标题 → aihot 聚合页（与模型卡片口径一致），original 交由「阅读原文」承载 */
+      const href = it.aihot || it.original;
+      if (href) { title.href = href; title.target = '_blank'; title.rel = 'noopener noreferrer'; }
+      main.appendChild(title);
+      const meta = document.createElement('div'); meta.className = 'hot-meta';
+      if (it.source) {
+        const s = document.createElement('span'); s.className = 'hot-src';
+        s.textContent = '来源 · ' + it.source;
+        meta.appendChild(s);
+      }
+      /* 阅读原文：优先 original（真实出处），缺失时回退 aihot 聚合页 */
+      const readHref = it.original || it.aihot;
+      if (readHref) {
+        const rd = document.createElement('a'); rd.className = 'hot-read';
+        rd.textContent = '阅读原文 →'; rd.href = readHref;
+        rd.target = '_blank'; rd.rel = 'noopener noreferrer';
+        meta.appendChild(rd);
+      }
+      main.appendChild(meta);
+      row.append(rank, main);
+      list.appendChild(row);
+    });
+  }
+  sec.appendChild(list);
+  app.appendChild(sec);
+  sectionRefs['hot'] = sec;
+}
+
+function render() {
+  let counter = 0;
+  DATA.sections.forEach(s => {
+    const cards = s.cards.slice();
+    if (sortMode === 'score') {
+      cards.sort((a, b) => (b.score ?? -1) - (a.score ?? -1));
+    } else {
+      cards.sort((a, b) => a.num - b.num);
+    }
+    const shown = cards.slice(0, topN);
+    const pill = sectionPills[s.key];
+    if (pill) pill.textContent = shown.length + ' / ' + cards.length + ' 条';
+    const grid = sectionGrids[s.key];
+    grid.innerHTML = '';
+    if (shown.length === 0) {
+      const empty = document.createElement('div'); empty.className = 'empty';
+      empty.textContent = '本期暂无「' + s.label + '」相关条目。';
+      grid.appendChild(empty);
+      return;
+    }
+    shown.forEach(card => {
+      counter++;
+      grid.appendChild(cardEl(card, counter, s.color));
+    });
+  });
+  const hint = document.getElementById('toolHint');
+  if (hint) {
+    hint.textContent = '每类显示前 ' + topN + ' 条 · 当前 ' + counter + ' 条 · 热点榜不参与';
+  }
+}
+
+const sortSel = document.getElementById('sortSel');
+const topSel = document.getElementById('topSel');
+if (topSel) {
+  TOP_OPTIONS.forEach(n => {
+    const o = document.createElement('option');
+    o.value = String(n); o.textContent = '显示 · Top ' + n;
+    if (n === topN) o.selected = true;
+    topSel.appendChild(o);
+  });
+  topSel.addEventListener('change', e => { topN = parseInt(e.target.value, 10) || TOP_OPTIONS[0]; render(); });
+}
+if (sortSel) sortSel.addEventListener('change', e => { sortMode = e.target.value; render(); });
+
+render();
+
+function syncNavOffset(){
+  const sn = document.querySelector('.site-nav');
+  if (sn) document.documentElement.style.setProperty('--navh', sn.offsetHeight + 'px');
+  const nv = document.getElementById('nav');
+  if (nv) document.documentElement.style.setProperty('--nav2h', nv.offsetHeight + 'px');
+}
+syncNavOffset();
+window.addEventListener('resize', syncNavOffset);
+window.addEventListener('load', syncNavOffset);
+
+const navLinks = Array.from(nav.querySelectorAll('a'));
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(a => a.classList.toggle('active', a.dataset.key === e.target.id.replace('sec-', '')));
+    }
+  });
+}, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+DATA.sections.forEach(s => { obs.observe(sectionRefs[s.key]); });
+if (sectionRefs['hot']) obs.observe(sectionRefs['hot']);
+</script>
+</body>
+</html>
