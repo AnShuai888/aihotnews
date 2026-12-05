@@ -27,23 +27,29 @@ img{max-width:100%}
 .tag-soon{font-size:10px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:1px 6px;margin-left:6px;color:var(--muted)}
 
 /* ===== Hero ===== */
-.hero{background:linear-gradient(135deg,var(--brand-3) 0%,var(--brand-1) 55%,var(--brand-2) 100%);color:#fff;padding:56px 24px 48px;text-align:center}
-.hero .kicker{font-size:13px;letter-spacing:.18em;opacity:.85;margin:0 0 10px}
-.hero h1{margin:0;font-size:clamp(28px,5vw,46px);font-weight:800;letter-spacing:.5px}
-.hero p.lead{margin:14px auto 0;max-width:560px;font-size:15px;opacity:.95}
-.hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
-.btn{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:700;padding:12px 24px;border-radius:999px;transition:transform .2s,box-shadow .2s;cursor:pointer;border:1px solid transparent}
-.btn:hover{transform:scale(1.05)}
-.btn:active{transform:scale(.95)}
-.btn-primary{background:#fff;color:var(--brand-1)}
-.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
-.btn-ghost:hover{background:rgba(255,255,255,.12)}
+/* P1 简报版头：浅底 + 顶部色线 + 日期戳 + 左对齐（2026-12-05） */
+.hero{background:var(--panel);border-top:4px solid var(--brand-1);border-bottom:1px solid var(--line);
+  color:var(--ink);padding:42px 24px 40px;text-align:left}
+.hero .inner{max-width:var(--maxw);margin:0 auto}
+.hero .kicker{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:0 0 12px}
+.hero-date-stamp{font-size:clamp(20px,3.5vw,30px);font-weight:700;color:var(--brand-1);letter-spacing:-.02em;line-height:1}
+.hero-date-note{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.hero h1{margin:0;font-size:clamp(28px,5vw,44px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.hero p.lead{margin:12px 0 0;max-width:620px;font-size:15px;color:var(--muted)}
+.hero .cta{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;padding:11px 22px;border-radius:10px;transition:transform .2s,box-shadow .2s;cursor:pointer;border:1px solid transparent}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn-primary{background:var(--brand-1);color:#fff}
+.btn-primary:hover{box-shadow:0 6px 16px rgba(37,99,235,.28)}
+.btn-ghost{background:transparent;color:var(--muted);border-color:transparent;padding-left:4px;padding-right:4px}
+.btn-ghost:hover{color:var(--brand-1);transform:none}
 
 /* ===== 布局 ===== */
 .wrap{max-width:var(--maxw);margin:0 auto;padding:28px 20px 60px}
 .section{margin:38px 0}
 .sec-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
-.sec-head .bar{width:5px;height:26px;border-radius:3px;background:var(--brand-1)}
+.sec-head .bar{width:9px;height:9px;border-radius:50%;background:var(--brand-1);flex:none}
 .sec-head h2{margin:0;font-size:21px;font-weight:800}
 .sec-head .pill{margin-left:auto;font-size:13px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
 
@@ -74,7 +80,8 @@ img{max-width:100%}
 .news-card .nc-date{white-space:nowrap;color:#9ca3af}
 .news-card .nc-link{margin-left:auto;font-weight:700;color:var(--brand-1);white-space:nowrap}
 /* 首条大卡（本周精选编辑化版式） */
-.news-card.lead{grid-column:1/-1;padding:20px 22px;gap:12px}
+.news-card.lead{grid-column:1/-1;padding:22px 26px;gap:12px;background:linear-gradient(90deg,#f8faff,var(--panel) 55%)}
+.news-card.lead::before{width:6px}
 .news-card.lead .nc-top{font-size:13px}
 .news-card.lead .nc-title{font-size:18px;line-height:1.45}
 .news-card.lead .nc-summary{-webkit-line-clamp:4}
@@ -119,7 +126,8 @@ img{max-width:100%}
 
 /* ===== 响应式 ===== */
 @media (max-width:560px){
-  .hero{padding:40px 16px 32px}
+  .hero{padding:30px 16px 28px}
+  .hero-date-stamp{font-size:22px}
   .wrap{padding:20px 14px 50px}
   .nav-links a{padding:6px 12px;font-size:13px}
   .brand small{display:none}
@@ -199,3 +207,15 @@ img{max-width:100%}
 .month-sub[open]{grid-column:1/-1}
 .month-sub[open] summary{border-bottom:1px solid var(--line)}
 .month-sub .month-list{padding:12px 14px}
+
+/* ===== P0 可访问性：可见焦点 + 减少动效（2026-12-05） ===== */
+:focus-visible{outline:3px solid var(--brand-1);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+/* ===== P2 数据字体：日期/评分/条数用等宽（2026-12-05） ===== */
+.num,.nc-score,.archive-card .date,.day-link .d,.hero-date-stamp,.stat b{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
