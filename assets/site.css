@@ -15,7 +15,8 @@ img{max-width:100%}
 
 /* ===== 站点级导航（首页/关于/联系/日报共用） ===== */
 .site-nav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.site-nav .inner{max-width:var(--maxw);margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:16px}
+.site-nav .inner{max-width:var(--maxw);margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px}
+@media (max-width:560px){.site-nav .inner{padding:10px 14px}}
 .brand{font-size:18px;font-weight:800;color:var(--brand-1);letter-spacing:.5px;white-space:nowrap}
 .brand small{display:block;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:.1em}
 .nav-links{display:flex;align-items:center;gap:8px;margin-left:auto;overflow-x:auto}
@@ -130,7 +131,7 @@ img{max-width:100%}
 /* ===== 响应式 ===== */
 @media (max-width:560px){
   .hero{padding:30px 0 28px}
-  .hero .inner{padding:0 16px}
+  .hero .inner{padding:0 14px}
   .hero-date-stamp{font-size:22px}
   .wrap{padding:20px 14px 50px}
   .nav-links a{padding:6px 12px;font-size:13px}

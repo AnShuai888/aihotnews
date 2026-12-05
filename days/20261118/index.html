@@ -31,7 +31,7 @@
   .stat b{font-weight:700;color:var(--ink)}
   .nav{position:sticky;top:var(--navh);z-index:20;background:rgba(255,255,255,.92);
     backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
-    display:flex;gap:8px;padding:10px max(16px,calc((100% - 1400px)/2 + 20px));overflow-x:auto}
+    display:flex;gap:8px;padding:10px max(14px,calc((100% - 1400px)/2 + 20px));overflow-x:auto}
   .nav a{flex:0 0 auto;font-size:14px;color:var(--muted);
     border:1px solid var(--line);border-radius:999px;padding:6px 14px;min-height:44px;
     display:flex;align-items:center;gap:6px;transition:.2s;white-space:nowrap;
@@ -74,13 +74,14 @@
   footer .note{margin-top:8px;font-size:12.5px;opacity:.85}
   @media (max-width:560px){
     .hero{padding:28px 0 24px}
-    .hero .inner{padding:0 16px}
+    .hero .inner{padding:0 14px}
     .grid{grid-template-columns:1fr}
     .wrap{padding:20px 14px 50px}
   }
   /* 站点级导航（日报页内联，避免引用根站资源） */
   .site-nav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  .site-nav .inner{max-width:1400px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:16px}
+  .site-nav .inner{max-width:1400px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px}
+  @media (max-width:560px){.site-nav .inner{padding:10px 14px}}
   .brand{font-size:18px;font-weight:800;color:#2563eb;letter-spacing:.5px;white-space:nowrap}
   .brand small{display:block;font-size:11px;font-weight:500;color:#6b7280;letter-spacing:.1em}
   .nav-links{display:flex;align-items:center;gap:8px;margin-left:auto;overflow-x:auto;
