@@ -189,8 +189,12 @@ img{max-width:100%}
   .sl-short{display:inline}
 }
 
-/* 归档折叠区内的月份/周分组（2026-12-05） */
-.archive-month{grid-column:1/-1;margin-bottom:8px}
-.archive-month-label{font-size:13px;font-weight:700;color:var(--brand-1);
-  padding:6px 0 8px;border-bottom:1px solid var(--line)}
-.archive-month .month-list{padding:8px 0 14px}
+/* 归档折叠区内的月份二级折叠（2026-12-05） */
+.month-sub{grid-column:1/-1;border:1px solid var(--line);border-radius:10px;
+  background:var(--bg);overflow:hidden}
+.month-sub summary{display:flex;align-items:center;gap:10px;padding:10px 14px;
+  cursor:pointer;list-style:none;font-size:13px;font-weight:700;color:var(--brand-1)}
+.month-sub summary::-webkit-details-marker{display:none}
+.month-sub summary .ms-count{margin-left:auto;font-size:12px;font-weight:400;color:var(--muted)}
+.month-sub[open] summary{border-bottom:1px solid var(--line)}
+.month-sub .month-list{padding:12px 14px}
