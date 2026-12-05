@@ -29,9 +29,11 @@ img{max-width:100%}
 /* ===== Hero ===== */
 /* P1 简报版头：浅底 + 顶部色线 + 日期戳 + 左对齐（2026-12-05） */
 .hero{background:var(--panel);border-top:4px solid var(--brand-1);border-bottom:1px solid var(--line);
-  color:var(--ink);padding:42px 20px 40px;text-align:left}
-/* 左基线对齐：hero 与 .wrap 同用 20px 内边距 + 1400px 容器，保证大标题与下方内容左边缘齐平 */
-.hero .inner{max-width:var(--maxw);margin:0 auto}
+  color:var(--ink);padding:42px 0 40px;text-align:left}
+/* 左基线对齐（2026-12-05 二次修正）：内边距必须放在 .inner 上。
+   若放在 .hero 上，max-width 居中后 .inner 左缘 = (vw-maxw)/2，
+   而 .wrap 内容左缘 = (vw-maxw)/2 + 20，两者差 20px，宽屏下版头文字整体左偏。 */
+.hero .inner{max-width:var(--maxw);margin:0 auto;padding:0 20px}
 .hero .kicker{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:0 0 12px}
 .hero-date-stamp{font-size:clamp(20px,3.5vw,30px);font-weight:700;color:var(--brand-1);letter-spacing:-.02em;line-height:1}
 .hero-date-note{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
@@ -127,7 +129,8 @@ img{max-width:100%}
 
 /* ===== 响应式 ===== */
 @media (max-width:560px){
-  .hero{padding:30px 16px 28px}
+  .hero{padding:30px 0 28px}
+  .hero .inner{padding:0 16px}
   .hero-date-stamp{font-size:22px}
   .wrap{padding:20px 14px 50px}
   .nav-links a{padding:6px 12px;font-size:13px}
@@ -160,7 +163,7 @@ img{max-width:100%}
 
 /* ===== 搜索页 ===== */
 /* 2026-12-05 重做：P1 版头已改白底，输入框/筛选钮按浅色底重新配可见的描边与文字色 */
-.hero-search{padding:42px 20px 38px}
+.hero-search{padding:42px 0 38px}
 .search-box{margin:20px 0 0;max-width:640px}
 .search-box input{width:100%;padding:13px 20px;font-size:16px;color:var(--ink);
   background:#fff;border:1.5px solid #c3cddf;border-radius:999px;outline:none;
