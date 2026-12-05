@@ -188,3 +188,9 @@ img{max-width:100%}
   .sl-full{display:none}
   .sl-short{display:inline}
 }
+
+/* 归档折叠区内的月份/周分组（2026-12-05） */
+.archive-month{grid-column:1/-1;margin-bottom:8px}
+.archive-month-label{font-size:13px;font-weight:700;color:var(--brand-1);
+  padding:6px 0 8px;border-bottom:1px solid var(--line)}
+.archive-month .month-list{padding:8px 0 14px}
