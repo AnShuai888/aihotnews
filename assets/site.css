@@ -128,7 +128,7 @@ img{max-width:100%}
 
 
 /* ===== 月度折叠归档 ===== */
-.month-group{border:1px solid var(--line);border-radius:12px;background:var(--panel);
+.month-group{grid-column:1/-1;border:1px solid var(--line);border-radius:12px;background:var(--panel);
   box-shadow:var(--shadow);overflow:hidden;margin-top:4px}
 .month-group summary{display:flex;align-items:center;gap:12px;padding:14px 18px;
   cursor:pointer;font-weight:700;list-style:none}
@@ -190,11 +190,12 @@ img{max-width:100%}
 }
 
 /* 归档折叠区内的月份二级折叠（2026-12-05） */
-.month-sub{grid-column:1/-1;border:1px solid var(--line);border-radius:10px;
+.month-sub{border:1px solid var(--line);border-radius:10px;
   background:var(--bg);overflow:hidden}
 .month-sub summary{display:flex;align-items:center;gap:10px;padding:10px 14px;
   cursor:pointer;list-style:none;font-size:13px;font-weight:700;color:var(--brand-1)}
 .month-sub summary::-webkit-details-marker{display:none}
 .month-sub summary .ms-count{margin-left:auto;font-size:12px;font-weight:400;color:var(--muted)}
+.month-sub[open]{grid-column:1/-1}
 .month-sub[open] summary{border-bottom:1px solid var(--line)}
 .month-sub .month-list{padding:12px 14px}
