@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AIhot · 搜索 AI 热点</title>
 <meta name="description" content="跨全部历史 AI 日报检索，按关键词与分类筛选，快速找到你关心的内容。">
-<link rel="stylesheet" href="/assets/site.css?v=20261208">
+<link rel="stylesheet" href="/assets/site.css?v=20261205">
 </head>
 <body>
 <nav class="site-nav">
@@ -31,19 +31,21 @@
 </nav>
 
 <header class="hero hero-search">
+  <div class="inner">
   <p class="kicker">全站检索 · SEARCH</p>
   <h1>搜索 AI 热点</h1>
   <p class="lead">跨全部历史日报，按标题、摘要、来源检索，支持按分类筛选。</p>
   <div class="search-box">
     <input id="q" type="search" placeholder="输入关键词，如：GPT、机器人、开源、Agent…" autocomplete="off">
   </div>
-  <div class="filters" id="filters">
-    <button class="chip active" data-label="">全部</button>
-    <button class="chip" data-label="模型发布/更新">模型</button>
-    <button class="chip" data-label="产品发布/更新">产品</button>
-    <button class="chip" data-label="行业动态">行业</button>
-    <button class="chip" data-label="论文研究">论文</button>
-    <button class="chip" data-label="技巧与观点">技巧</button>
+  <div class="filters" id="filters" role="group" aria-label="按分类筛选">
+    <button class="chip active" data-label="" aria-pressed="true">全部</button>
+    <button class="chip" data-label="模型发布/更新" aria-pressed="false">模型</button>
+    <button class="chip" data-label="产品发布/更新" aria-pressed="false">产品</button>
+    <button class="chip" data-label="行业动态" aria-pressed="false">行业</button>
+    <button class="chip" data-label="论文研究" aria-pressed="false">论文</button>
+    <button class="chip" data-label="技巧与观点" aria-pressed="false">技巧</button>
+  </div>
   </div>
 </header>
 
@@ -131,9 +133,14 @@ $("#filters").addEventListener("click", (e) => {
   const b = e.target.closest(".chip");
   if (!b) return;
   STATE.label = b.dataset.label || "";
-  Array.prototype.forEach.call($("#filters").children, (c) =>
-    c.classList.toggle("active", c === b));
+  Array.prototype.forEach.call($("#filters").children, (c) => {
+    const on = c === b;
+    c.classList.toggle("active", on);
+    c.setAttribute("aria-pressed", on ? "true" : "false");
+  });
   render();
+  // 回到「全部」时把结果区滚进视野，避免大屏下首屏看不到列表变化
+  if (!STATE.label) window.scrollTo({ top: 0, behavior: "smooth" });
 });
 </script>
 </body>

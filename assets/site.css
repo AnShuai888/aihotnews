@@ -29,7 +29,8 @@ img{max-width:100%}
 /* ===== Hero ===== */
 /* P1 简报版头：浅底 + 顶部色线 + 日期戳 + 左对齐（2026-12-05） */
 .hero{background:var(--panel);border-top:4px solid var(--brand-1);border-bottom:1px solid var(--line);
-  color:var(--ink);padding:42px 24px 40px;text-align:left}
+  color:var(--ink);padding:42px 20px 40px;text-align:left}
+/* 左基线对齐：hero 与 .wrap 同用 20px 内边距 + 1400px 容器，保证大标题与下方内容左边缘齐平 */
 .hero .inner{max-width:var(--maxw);margin:0 auto}
 .hero .kicker{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:0 0 12px}
 .hero-date-stamp{font-size:clamp(20px,3.5vw,30px);font-weight:700;color:var(--brand-1);letter-spacing:-.02em;line-height:1}
@@ -158,18 +159,24 @@ img{max-width:100%}
 }
 
 /* ===== 搜索页 ===== */
-.hero-search{padding:46px 24px 38px}
-.search-box{margin:22px auto 0;max-width:640px}
-.search-box input{width:100%;padding:14px 20px;font-size:16px;color:#1f2937;
-  background:rgba(255,255,255,.96);border:1px solid rgba(255,255,255,.6);border-radius:999px;outline:none;
-  box-shadow:0 4px 14px rgba(16,24,40,.12)}
-.search-box input:focus{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
-.filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
-.chip{font-size:14px;color:#fff;background:rgba(255,255,255,.14);
-  border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:7px 16px;cursor:pointer;
-  transition:background .2s,transform .2s}
-.chip:hover{background:rgba(255,255,255,.24);transform:translateY(-1px)}
-.chip.active{background:#fff;color:var(--brand-1);border-color:#fff;font-weight:700}
+/* 2026-12-05 重做：P1 版头已改白底，输入框/筛选钮按浅色底重新配可见的描边与文字色 */
+.hero-search{padding:42px 20px 38px}
+.search-box{margin:20px 0 0;max-width:640px}
+.search-box input{width:100%;padding:13px 20px;font-size:16px;color:var(--ink);
+  background:#fff;border:1.5px solid #c3cddf;border-radius:999px;outline:none;
+  box-shadow:0 2px 6px rgba(16,24,40,.05);
+  transition:border-color .18s,box-shadow .18s}
+.search-box input::placeholder{color:#97a1b2}
+.search-box input:hover{border-color:#a6b4ca}
+.search-box input:focus{border-color:var(--brand-1);box-shadow:0 0 0 4px rgba(37,99,235,.15)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.chip{font-size:14px;color:#3d4859;background:var(--panel);
+  border:1px solid #c3cddf;border-radius:999px;padding:7px 16px;cursor:pointer;
+  transition:background .2s,border-color .2s,color .2s,transform .2s}
+.chip:hover{background:#f3f5fa;border-color:#a6b4ca;transform:translateY(-1px)}
+.chip:active{transform:translateY(0) scale(.97)}
+.chip.active{background:var(--brand-1);color:#fff;border-color:var(--brand-1);font-weight:700}
+.chip.active:hover{background:#1d4ed8;border-color:#1d4ed8}
 .result-meta{font-size:14px;color:var(--muted);margin:6px 0 18px}
 .empty{text-align:center;color:var(--muted);padding:40px 0;font-size:15px}
 
