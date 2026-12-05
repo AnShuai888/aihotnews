@@ -158,15 +158,16 @@
     .rail .toolbar{flex-direction:row;flex-wrap:wrap;width:100%;gap:8px}
     .rail .ctl{width:auto;flex:1 1 auto}
     .rail .toolbar .hint{flex:1 1 100%;text-align:left}
-    .section,.hot{scroll-margin-top:calc(var(--navh) + 116px)}
+    .section,.hot{scroll-margin-top:calc(var(--navh, 67px) + var(--railh, 163px) + 8px)}
   }
   @media (max-width:560px){
     .shell{padding:14px 14px 50px}
     .rail{margin:0 -14px 16px;padding:10px 14px}
     .rail .nav a{padding:6px 12px;font-size:13px}
     .rail .ctl{flex:1 1 calc(50% - 4px);font-size:13.5px}
-    .section,.hot{scroll-margin-top:calc(var(--navh) + 152px)}
+    .section,.hot{scroll-margin-top:calc(var(--navh, 67px) + var(--railh, 163px) + 8px)}
   }
+  .ctl:focus-visible,.site-nav a:focus-visible,.nav-links a:focus-visible,.nav a:focus-visible,.card .title:focus-visible,.card .read:focus-visible,.hot-title:focus-visible,.hot-read:focus-visible,summary:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -911,6 +912,15 @@ DATA.sections.forEach(s => {
   const el = sectionRefs[s.key];
   if (el) obs.observe(el);
 });
+function syncStickyOffset(){
+  const sn = document.querySelector('.site-nav');
+  if (sn) document.documentElement.style.setProperty('--navh', sn.offsetHeight + 'px');
+  const rail = document.querySelector('.rail');
+  if (rail) document.documentElement.style.setProperty('--railh', rail.offsetHeight + 'px');
+}
+syncStickyOffset();
+window.addEventListener('resize', syncStickyOffset);
+window.addEventListener('load', syncStickyOffset);
 </script>
 </body>
 </html>
