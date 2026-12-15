@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" type="application/rss+xml" title="AIhot 每日 AI 精选" href="/rss.xml">
+<title>AI 日报 · 2026年12月15日 周二</title>
+<style>
+  :root{
+    --bg:#f5f7fb; --panel:#ffffff; --ink:#1f2937; --muted:#6b7280;
+    --line:#e5e7eb; --shadow:0 1px 3px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06);
+    --radius:16px; --navh:58px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .hero{background:var(--panel);border-top:4px solid #2563eb;border-bottom:1px solid var(--line);
+    color:var(--ink);padding:40px 0 34px;text-align:left}
+  .hero .inner{max-width:1400px;margin:0 auto;padding:0 20px}
+  .hero .kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+  .hero h1{margin:0;font-size:clamp(27px,4.6vw,42px);font-weight:800;letter-spacing:-.02em;line-height:1.16}
+  .hero .total{margin:10px 0 0;font-size:14px;color:var(--muted)}
+  .hero .total b{font-size:24px;font-weight:800;color:#2563eb;vertical-align:-2px;margin:0 3px}
+  .stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .stat{background:var(--bg);border:1px solid var(--line);border-radius:999px;
+    padding:6px 14px;font-size:13px;color:#374151;display:flex;align-items:center;gap:7px}
+  .stat .dot{width:9px;height:9px;border-radius:50%}
+  .stat b{font-weight:700;color:var(--ink)}
+  .nav{position:sticky;top:var(--navh);z-index:20;background:rgba(255,255,255,.92);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+    display:flex;gap:8px;padding:10px max(14px,calc((100% - 1400px)/2 + 20px));overflow-x:auto}
+  .nav a{flex:0 0 auto;font-size:14px;color:var(--muted);
+    border:1px solid var(--line);border-radius:999px;padding:6px 14px;min-height:44px;
+    display:flex;align-items:center;gap:6px;transition:.2s;white-space:nowrap;
+    background:transparent;--active-bg:#2563eb}
+  .nav a .c{font-weight:700;color:var(--ink)}
+  .nav a:hover{background:#f3f4f6}
+  .nav a.active{color:#fff;border-color:transparent;background:var(--active-bg)}
+  .nav a.active .c{color:#fff}
+  .shell{max-width:1400px;margin:0 auto;padding:24px 20px 60px;
+    display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:start}
+  .wrap{min-width:0;padding:0}
+  .section{margin:38px 0;scroll-margin-top:calc(var(--navh) + 16px)}
+  .sec-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+  .sec-head .bar{width:5px;height:26px;border-radius:3px}
+  .sec-head h2{margin:0;font-size:21px;font-weight:800}
+  .sec-head .pill{margin-left:auto;font-size:13px;color:var(--muted);
+    background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 18px 16px;box-shadow:var(--shadow);display:flex;flex-direction:column;
+    gap:10px;transition:transform .18s,box-shadow .18s;position:relative;overflow:hidden}
+  .card:hover{transform:translateY(-3px);box-shadow:0 6px 16px rgba(16,24,40,.12),0 14px 36px rgba(16,24,40,.10)}
+  .card .num{position:absolute;top:0;right:0;font-size:13px;font-weight:800;color:#fff;
+    padding:4px 12px;border-bottom-left-radius:14px}
+  .card .title{font-size:16px;font-weight:700;line-height:1.45;padding-right:34px;color:var(--ink)}
+  .card .title:hover{text-decoration:underline}
+  .chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);
+    background:#f3f4f6;border-radius:999px;padding:3px 10px;width:fit-content}
+  .card .summary{font-size:14px;color:#374151;margin:0}
+  .card .foot{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    margin-top:4px;padding-top:10px;border-top:1px dashed var(--line)}
+  .card .time{font-size:12.5px;color:var(--muted)}
+  .card .read{font-size:13px;font-weight:700;color:#2563eb;white-space:nowrap}
+  .card .read:hover{text-decoration:underline}
+  .empty{grid-column:1/-1;background:var(--panel);border:1px dashed var(--line);
+    border-radius:var(--radius);padding:26px;text-align:center;color:var(--muted);font-size:14px}
+  footer{max-width:1400px;margin:0 auto;padding:24px 20px 50px;color:var(--muted);font-size:13px;
+    border-top:1px solid var(--line)}
+  footer a{color:#2563eb;font-weight:600}
+  footer .note{margin-top:8px;font-size:12.5px;opacity:.85}
+  @media (max-width:560px){
+    .hero{padding:28px 0 24px}
+    .hero .inner{padding:0 14px}
+    .grid{grid-template-columns:1fr}
+    .wrap{padding:20px 14px 50px}
+  }
+  /* 站点级导航（日报页内联，避免引用根站资源） */
+  .site-nav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .site-nav .inner{max-width:1400px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px}
+  @media (max-width:560px){.site-nav .inner{padding:10px 14px}}
+  .brand{font-size:18px;font-weight:800;color:#2563eb;letter-spacing:.5px;white-space:nowrap}
+  .brand small{display:block;font-size:11px;font-weight:500;color:#6b7280;letter-spacing:.1em}
+  .nav-links{display:flex;align-items:center;gap:8px;margin-left:auto;overflow-x:auto;
+    min-width:0;scrollbar-width:none;-ms-overflow-style:none}
+  .nav-links::-webkit-scrollbar{display:none}
+  .nav-links a{flex:0 0 auto;font-size:14px;color:#6b7280;border:1px solid var(--line);
+    border-radius:999px;padding:6px 16px;min-height:44px;display:inline-flex;align-items:center;
+    white-space:nowrap;transition:transform .2s,background .2s,color .2s}
+  .nav-links a:hover{background:#f3f4f6;transform:translateY(-1px)}
+  .nav-links a.active{color:#fff;background:#2563eb;border-color:transparent}
+  .nav-links a.soon{color:#6b7280;cursor:default;opacity:.7}
+  .nav-links a.soon:hover{background:transparent;transform:none}
+  .tag-soon{font-size:10px;background:#f5f7fb;border:1px solid var(--line);border-radius:999px;padding:1px 6px;margin-left:6px;color:#6b7280}
+  .site-footer{max-width:1400px;margin:0 auto;padding:24px 20px 50px;color:#6b7280;font-size:13px;border-top:1px solid var(--line)}
+  .site-footer a{color:#2563eb;font-weight:600}
+  .site-footer .note{margin-top:8px;font-size:12.5px;opacity:.85}
+  @media (max-width:560px){.brand small{display:none}}
+
+  /* 工具条：排序 + 显示条数（sticky 跟随滚动；仅作用于下方 5 个分类版块，AI 热点榜不受控） */
+  .toolbar{position:sticky;top:calc(var(--navh) + var(--nav2h,52px));z-index:18;
+    max-width:1400px;margin:0 auto;padding:12px 20px;
+    background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+    display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .tb-tag{font-size:12.5px;font-weight:700;color:#2563eb;background:#eff6ff;
+    border:1px solid #c7d2fe;border-radius:999px;padding:5px 12px;white-space:nowrap}
+  .ctl{appearance:none;-webkit-appearance:none;min-height:44px;font:inherit;font-size:14px;
+    font-weight:700;color:var(--ink);background:#fff
+    url("data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8'><path d='M1 1.5L6 6.5L11 1.5' fill='none' stroke='%236b7280' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>")
+    no-repeat right 14px center;background-size:12px 8px;
+    border:1px solid var(--line);border-radius:999px;padding:10px 38px 10px 16px;
+    cursor:pointer;box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s}
+  .ctl:hover{border-color:#a5b4fc}
+  .ctl:focus-visible,.site-nav a:focus-visible,.nav-links a:focus-visible,.nav a:focus-visible,.card .title:focus-visible,.card .read:focus-visible,.hot-title:focus-visible,.hot-read:focus-visible,summary:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+  .toolbar .hint{font-size:13px;color:var(--muted);margin-left:auto}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+    clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  @media (max-width:560px){
+    .toolbar{position:static;border-bottom:none;padding:12px 14px 0;gap:8px}
+    .tb-tag{flex:1 1 100%;text-align:center;border-radius:8px}
+    .ctl{flex:1 1 calc(50% - 4px);min-width:0;font-size:13.5px;padding:10px 34px 10px 14px;
+      background-position:right 12px center}
+    .toolbar .hint{flex:1 1 100%;margin-left:0;text-align:center}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .card{transition:none}
+    .card:hover{transform:none}
+  }
+  /* 卡片元信息行（来源 + 评分角标） */
+  .meta-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .score-badge{display:inline-flex;align-items:center;font-size:12px;font-weight:700;
+    color:#b45309;background:#fef3c7;border:1px solid #fde68a;border-radius:999px;
+    padding:3px 9px;line-height:1.2}
+
+  /* AI 热点榜模块（hot-topics 近48h快照，暖色强调以区别于分类版块） */
+  .hot{margin:30px 0 8px;scroll-margin-top:calc(var(--navh) + 16px)}
+  .hot-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+  .hot-head .bar{width:5px;height:26px;border-radius:3px;
+    background:linear-gradient(180deg,#f97316,#ef4444)}
+  .hot-head h2{margin:0;font-size:21px;font-weight:800}
+  .hot-head .pill{margin-left:auto;font-size:13px;color:var(--muted);
+    background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+  .hot-list{display:flex;flex-direction:column;gap:10px}
+  .hot-row{display:flex;align-items:center;gap:14px;background:var(--panel);
+    border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);
+    transition:transform .18s,box-shadow .18s}
+  .hot-row:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(239,68,68,.14)}
+  .hot-rank{flex:0 0 auto;width:34px;height:34px;border-radius:10px;display:flex;
+    align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#fff;
+    background:linear-gradient(135deg,#f97316,#ef4444)}
+  .hot-rank.top{box-shadow:0 0 0 3px rgba(249,115,22,.18)}
+  .hot-main{flex:1 1 auto;min-width:0}
+  .hot-title{font-size:15.5px;font-weight:700;line-height:1.45;color:var(--ink);
+    text-decoration:none}
+  .hot-title:hover{text-decoration:underline}
+  .hot-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:7px}
+  .hot-src{font-size:12.5px;color:var(--muted);background:#f3f4f6;border-radius:999px;padding:3px 10px}
+  /* 热点榜：排名 + 标题(黑字 + 可点 → aihot 聚合页) + 来源 chip + 阅读原文(→original 真实出处)
+     指标（信号/信源/来龙去脉）已按 0905 决策移除；
+     标题口径与模型卡片完全一致：黑字 var(--ink)、hover 出下划线、<a> 跳转 aihot 聚合页 */
+  .hot-read{font-size:13px;font-weight:700;color:#2563eb;white-space:nowrap;
+    text-decoration:none}
+  .hot-read:hover{color:#4338ca;text-decoration:underline}
+  @media (max-width:560px){
+    .hot{margin:22px 0 6px}
+    .hot-row{gap:10px;padding:12px}
+    .hot-rank{width:30px;height:30px;font-size:14px}
+    .hot-title{font-size:14.5px}
+  }
+  /* ===== 左栏布局（≥1200px：分类导航 + 显示设置收进左栏；<1200px 回落顶部横条） ===== */
+  .rail{position:sticky;top:calc(var(--navh) + 16px);align-self:start;
+    max-height:calc(100vh - var(--navh) - 32px);overflow:auto;
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px 14px;box-shadow:var(--shadow)}
+  .rail-title{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.08em;
+    margin:0 0 10px;padding-left:2px}
+  .rail-sep{height:1px;background:var(--line);margin:16px 0}
+  .rail .nav{flex-direction:column;gap:6px;padding:0;overflow:visible;position:static;
+    background:none;border-bottom:none;backdrop-filter:none}
+  .rail .nav a{width:100%;justify-content:space-between;border-radius:10px;
+    padding:8px 12px;font-size:13.5px}
+  .rail .toolbar{position:static;flex-direction:column;align-items:stretch;gap:10px;
+    padding:0;max-width:none;margin:0;background:none;border-bottom:none;backdrop-filter:none}
+  .rail .ctl{width:100%}
+  .rail .toolbar .hint{margin-left:0;text-align:left;font-size:12.5px;line-height:1.7}
+  @media (max-width:1199px){
+    .shell{display:block;padding:18px 20px 50px}
+    .rail{position:sticky;top:var(--navh);z-index:20;max-height:none;overflow:visible;
+      background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-radius:0;
+      border-left:none;border-right:none;border-bottom:1px solid var(--line);
+      margin:0 -20px 20px;padding:10px 20px;display:flex;flex-wrap:wrap;
+      gap:8px;align-items:center}
+    .rail-title,.rail-sep{display:none}
+    .rail .nav{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;width:100%}
+    .rail .nav a{width:auto}
+    .rail .toolbar{flex-direction:row;flex-wrap:wrap;width:100%;gap:8px}
+    .rail .ctl{width:auto;flex:1 1 auto}
+    .rail .toolbar .hint{flex:1 1 100%;text-align:left}
+    .section,.hot{scroll-margin-top:calc(var(--navh, 67px) + var(--railh, 163px) + 8px)}
+  }
+  @media (max-width:560px){
+    .shell{padding:14px 14px 50px}
+    .rail{margin:0 -14px 16px;padding:10px 14px}
+    .rail .nav a{padding:6px 12px;font-size:13px}
+    .rail .ctl{flex:1 1 calc(50% - 4px);font-size:13.5px}
+    .section,.hot{scroll-margin-top:calc(var(--navh, 67px) + var(--railh, 163px) + 8px)}
+  }
+</style>
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="inner">
+      <a class="brand" href="https://aihot.space/">AIhot<small>每日 AI 热点</small></a>
+      <div class="nav-links">
+        <a href="/">首页</a>
+        <a href="/today" class="active">今日新闻</a>
+        <a href="/week">一周新闻</a>
+        <a href="/search.html">搜索</a>
+        <a href="/about/">关于</a>
+        <a href="/contact/">联系</a>
+      </div>
+    </div>
+  </nav>
+  <header class="hero" id="top">
+    <div class="inner">
+    <p class="kicker">AI 日报</p>
+    <h1 id="heroDate"></h1>
+    <p class="total">今日共收录 <b id="heroTotal"></b> 条 AI 资讯</p>
+    <div class="stats" id="heroStats"></div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="rail">
+      <p class="rail-title">本期版块</p>
+      <nav class="nav" id="nav"></nav>
+      <div class="rail-sep"></div>
+      <p class="rail-title">显示设置</p>
+      <div class="toolbar">
+        <label class="sr-only" for="sortSel">排序方式</label>
+        <select class="ctl" id="sortSel">
+          <option value="score">排序 · 评分优先</option>
+          <option value="time">排序 · 时间优先</option>
+        </select>
+        <label class="sr-only" for="topSel">显示条数</label>
+        <select class="ctl" id="topSel"></select>
+        <span class="hint" id="toolHint"></span>
+      </div>
+    </aside>
+    <main class="wrap" id="app"></main>
+  </div>
+
+  <footer>
+    <div>本日报共计 <b id="footTotal"></b> 条，数据来源：<a id="footSource" target="_blank" rel="noopener noreferrer"></a>。</div>
+    <div class="note" id="footGen"></div>
+    <div class="note" id="footNote"></div>
+  </footer>
+
+  <footer class="site-footer">
+    <div>AIhot · 每日 AI 热点聚合 · 数据来源 <a href="https://aihot.news" target="_blank" rel="noopener noreferrer">AIHOT</a></div>
+    </footer>
+
+<script>
+const DATA = {
+  "meta": {
+    "date": "2026-12-15",
+    "heroDate": "2026年12月15日 周二",
+    "total": 50,
+    "sourceName": "AIHOT",
+    "sourceUrl": "https://aihot.news",
+    "generatedNote": "数据检索时间：2026年12月15日 18:55（北京时间）；默认按评分排序、可切换按时间排序。"
+  },
+  "sections": [
+    {
+      "key": "models",
+      "label": "模型发布/更新",
+      "color": "#6366f1",
+      "count": 10,
+      "cards": [
+        {
+          "num": 31,
+          "section": "models",
+          "title": "DeepSeek 发布 DeepSeek-V4.1-Flash-1214，新增电脑操作与并行工具调用",
+          "source": "MarkTechPost（RSS）",
+          "time": "12月15日 03:23（收录）",
+          "summary": "DeepSeek 发布开源权重模型 DeepSeek-V4.1-Flash-1214，已在网页、App 和 API 上…",
+          "aihot": "https://aihot.news/items/eto8x59bwbz02mudskgq2ic5c",
+          "original": "https://www.marktechpost.com/2026/12/14/deepseek-v4-1-flash-1214-computer-use/",
+          "score": 77
+        },
+        {
+          "num": 15,
+          "section": "models",
+          "title": "DeepSeek 发布 V4.1-Flash-1214 开源模型",
+          "source": "X：Arena (@arena)",
+          "time": "12月15日 08:40（收录）",
+          "summary": "DeepSeek 发布开源模型 DeepSeek-V4.1-Flash-1214，已在 Web、App 和 API 上…",
+          "aihot": "https://aihot.news/items/zcj8bnnkfgyi74k3uq0ft78be",
+          "original": "https://x.com/arena/status/2132634267545133194",
+          "score": 75
+        },
+        {
+          "num": 23,
+          "section": "models",
+          "title": "Arena 新增近 100 条 GPT-6.3 Astra 生成",
+          "source": "X：Arena (@arena)",
+          "time": "12月15日 06:05（收录）",
+          "summary": "Arena 上又多了近 100 条来自 @petergostev 的 GPT-6.3 Astra 生成结果。",
+          "aihot": "https://aihot.news/items/uwgl1irwscdslcs28a14fg8oo",
+          "original": "https://x.com/arena/status/2132590600193196126",
+          "score": 67
+        },
+        {
+          "num": 7,
+          "section": "models",
+          "title": "PixVerse V7 登顶 AA 文生视频榜，图生视频第二",
+          "source": "X：Artificial Analysis (@ArtificialAnlys)",
+          "time": "12月15日 14:21（收录）",
+          "summary": "Artificial Analysis 公布 PixVerse V7 在 AA-Video-T2V v2.1 文生视频…",
+          "aihot": "https://aihot.news/items/pvwgotqbsuck5b6cxe7yz5dzy",
+          "original": "https://x.com/ArtificialAnlys/status/2132718248575881410",
+          "score": 65
+        },
+        {
+          "num": 1,
+          "section": "models",
+          "title": "GPT-6.3 Astra 被网友直呼“恐怖如斯”，可通过分析声音或动作轨迹判断用户写的字",
+          "source": "IT之家·人工智能",
+          "time": "12月15日 18:37（收录）",
+          "summary": "OpenAI 本月 12 日发布 GPT-6.3 Astra，官方称其更聪明、更快速、更善于协作，并在编程、视觉设计和…",
+          "aihot": "https://aihot.news/items/rt3f5ioncubwob4m9hp8iuqts",
+          "original": "https://www.ithome.com/1/042/380.htm",
+          "score": 63
+        },
+        {
+          "num": 24,
+          "section": "models",
+          "title": "Arena 评测：GPT-6.3 Astra 能力提升但对齐指数下降",
+          "source": "X：Arena (@arena)",
+          "time": "12月15日 05:03（收录）",
+          "summary": "Arena 公布 GPT-6.3 Astra (Max) 的对齐指数为 81.4，低于 GPT-6.2 Astra 的…",
+          "aihot": "https://aihot.news/items/ky75a0ba7sxppqago5aph0rxq",
+          "original": "https://x.com/arena/status/2132576183242183067",
+          "score": 63
+        },
+        {
+          "num": 2,
+          "section": "models",
+          "title": "PixVerse V7 开放 60 秒直出 Beta，实测速度与价格",
+          "source": "公众号：卡尔的AI沃茨",
+          "time": "12月15日 18:21（收录）",
+          "summary": "PixVerse V7 开放 60 秒长镜头直出 Beta，作者实测 480P 图生 15 秒和 30 秒耗时中位数约…",
+          "aihot": "https://aihot.news/items/ye4h2qko1haa6udhbsq1fu905",
+          "original": "https://mp.weixin.qq.com/s/zw-GF51Ht9WzfvjtN1ktDg",
+          "score": 62
+        },
+        {
+          "num": 41,
+          "section": "models",
+          "title": "Fish Audio Realtime1-Mini 登语音榜第 5",
+          "source": "X：Artificial Analysis (@ArtificialAnlys)",
+          "time": "12月15日 01:26（收录）",
+          "summary": "Fish Audio 发布 Realtime1-Mini，成为 Artificial Analysis Speech…",
+          "aihot": "https://aihot.news/items/hapx22yjqrlufwos2r1w7wywe",
+          "original": "https://x.com/ArtificialAnlys/status/2132523834184265805",
+          "score": 62
+        },
+        {
+          "num": 42,
+          "section": "models",
+          "title": "语音转语音指数：Realtime1-Mini 排第五",
+          "source": "X：Artificial Analysis (@ArtificialAnlys)",
+          "time": "12月15日 01:26（收录）",
+          "summary": "Artificial Analysis 的 Speech to Speech Index 综合 Big Bench A…",
+          "aihot": "https://aihot.news/items/jdq7w0jvwlarrtzgdxobdxgsf",
+          "original": "https://x.com/ArtificialAnlys/status/2132523837384466729",
+          "score": 61
+        },
+        {
+          "num": 48,
+          "section": "models",
+          "title": "可灵公布 Kling 4.5 Preview 定价",
+          "source": "X：可灵 Kling AI (@Kling_ai)",
+          "time": "12月15日 00:23（收录）",
+          "summary": "补充一下 Kling 4.5 Preview 的定价：480p 方案起价仅 $0.014/s，1080p 为 $0.0…",
+          "aihot": "https://aihot.news/items/e3in3scjx1tgnhefpr2jrif63",
+          "original": "https://x.com/Kling_ai/status/2132509481565347885",
+          "score": 60
+        }
+      ]
+    },
+    {
+      "key": "products",
+      "label": "产品发布/更新",
+      "color": "#10b981",
+      "count": 10,
+      "cards": [
+        {
+          "num": 32,
+          "section": "products",
+          "title": "OpenAI 发布 Skydive：macOS 端 ChatGPT 语音操控电脑的新界面",
+          "source": "OpenAI 官网动态",
+          "time": "12月15日 03:20（收录）",
+          "summary": "OpenAI 推出 Skydive，一个内置于 macOS ChatGPT 桌面应用的电脑操作界面，用户通过语音或文字…",
+          "aihot": "https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo",
+          "original": "https://openai.com/index/meet-skydive",
+          "score": 80
+        },
+        {
+          "num": 44,
+          "section": "products",
+          "title": "Gemini 智能体功能上线：持续会话、多任务委派与免费 Gemini Live 更新",
+          "source": "X：Gemini (@GeminiApp)",
+          "time": "12月15日 01:25（收录）",
+          "summary": "Google Gemini 宣布新的智能体功能开始推出：支持单一持续会话、晨间简报与紧急事项提醒，并可同时委派多个任务…",
+          "aihot": "https://aihot.news/items/q9n0abof5x8p52jx77ixuaccb",
+          "original": "https://x.com/GeminiApp/status/2132522045238051174",
+          "score": 80
+        },
+        {
+          "num": 43,
+          "section": "products",
+          "title": "Google 在 Gemini Live 推出免费智能体能力，覆盖 70+ 语言",
+          "source": "X：Google (@Google)",
+          "time": "12月15日 01:25（收录）",
+          "summary": "Google 宣布在 Android 和 iOS 的 Gemini Live 中推出新的智能体能力，面向 70+ 语言…",
+          "aihot": "https://aihot.news/items/plh9wc09o6hvzwp09jqr0ga9h",
+          "original": "https://x.com/Google/status/2132523568323870951",
+          "score": 79
+        },
+        {
+          "num": 30,
+          "section": "products",
+          "title": "Google 在多国推出 Gemini 智能体，Gemini 4 Live 全球上线后台任务",
+          "source": "The Decoder：AI News（RSS）",
+          "time": "12月15日 03:43（收录）",
+          "summary": "Google 开始在美国、加拿大、澳大利亚和韩国的 Android、iOS、macOS、Windows 和网页端推出新…",
+          "aihot": "https://aihot.news/items/zzfov1yql6cbzflmogq3cu1o6",
+          "original": "https://the-decoder.com/googles-new-gemini-agent-and-gemini-4-live-turn-ai-into-an-autonomous-assistant/",
+          "score": 78
+        },
+        {
+          "num": 34,
+          "section": "products",
+          "title": "Sam Altman 转发 ChatGPT 聊天与工作合并为一体化体验的更新公告",
+          "source": "X：Sam Altman (@sama)",
+          "time": "12月15日 03:02（收录）",
+          "summary": "Sam Altman 转发 ChatGPT 官方公告，宣布聊天与工作合并为同一简化体验，可在同一对话中从快速提问到建站…",
+          "aihot": "https://aihot.news/items/odz5uolroecpioikxyeg3rkbo",
+          "original": "https://x.com/sama/status/2132547936395403413",
+          "score": 78
+        },
+        {
+          "num": 4,
+          "section": "products",
+          "title": "OpenAI 发布 Skydive 实时语音电脑操作模式，响应比旧方案快 17-26 倍",
+          "source": "Latent Space（RSS）",
+          "time": "12月15日 15:52（收录）",
+          "summary": "OpenAI 于 12 月 14 日发布 Skydive，一种可在用户说话或打字时实时操作 Mac 的 ChatGPT…",
+          "aihot": "https://aihot.news/items/eh0iexf5y3vo9ix7gvnu7ulle",
+          "original": "https://latent.space/p/ainews-template-substack-style-6ccd999f58f86e89/",
+          "score": 77
+        },
+        {
+          "num": 27,
+          "section": "products",
+          "title": "OpenAI 发布 Skydive，让 ChatGPT 通过实时视频控制电脑",
+          "source": "The Decoder：AI News（RSS）",
+          "time": "12月15日 04:44（收录）",
+          "summary": "OpenAI 发布 Skydive，让 ChatGPT 在 macOS 桌面应用中通过语音或文本实时控制电脑，可识别屏…",
+          "aihot": "https://aihot.news/items/ughk1sqslpazz7vrbycrudmwi",
+          "original": "https://the-decoder.com/openai-launches-skydive-to-let-chatgpt-control-computers-via-live-video/",
+          "score": 76
+        },
+        {
+          "num": 28,
+          "section": "products",
+          "title": "ChatGPT 将聊天与工作模式合并为单一体验",
+          "source": "X：Ed Bayes（OpenAI，Codex 产品设计） (@edbayes)",
+          "time": "12月15日 04:31（收录）",
+          "summary": "OpenAI 宣布 ChatGPT 将聊天与工作合并为统一的简化体验，用户可在同一对话中从提问延伸到建站、做幻灯片等网…",
+          "aihot": "https://aihot.news/items/wfczt0f2kxrbgp82l3jyfly90",
+          "original": "https://x.com/edbayes/status/2132571449445773509",
+          "score": 75
+        },
+        {
+          "num": 26,
+          "section": "products",
+          "title": "OpenAI 将 ChatGPT Work 智能体模式并入常规对话",
+          "source": "The Decoder：AI News（RSS）",
+          "time": "12月15日 04:44（收录）",
+          "summary": "OpenAI 将 ChatGPT Work 的智能体功能并入常规对话界面，取消独立的 Chat 与 Work 标签页…",
+          "aihot": "https://aihot.news/items/lf79ku1qla41f0uem3ksn4uxu",
+          "original": "https://the-decoder.com/openai-is-folding-chatgpts-work-agent-mode-into-regular-chatopenai-merges-chatgpts-work-agent-features-into-regular-chat/",
+          "score": 74
+        },
+        {
+          "num": 39,
+          "section": "products",
+          "title": "Gemini 应用上线 Agent 优先的新体验",
+          "source": "X：Logan Kilpatrick (@OfficialLoganK)",
+          "time": "12月15日 01:56（收录）",
+          "summary": "Logan Kilpatrick 宣布 Gemini 应用上线全新的 Agent 优先体验。新体验支持在单一连续会话线…",
+          "aihot": "https://aihot.news/items/l9iqjr2b24van64fqxwfdbu8o",
+          "original": "https://x.com/OfficialLoganK/status/2132529795909259707",
+          "score": 72
+        }
+      ]
+    },
+    {
+      "key": "industry",
+      "label": "行业动态",
+      "color": "#f59e0b",
+      "count": 10,
+      "cards": [
+        {
+          "num": 49,
+          "section": "industry",
+          "title": "解封文件披露 Meta 曾计划购买并销毁数百万本书用于 AI 训练",
+          "source": "404 Media（RSS）",
+          "time": "12月15日 00:18（收录）",
+          "summary": "newly unsealed 法庭文件显示，Meta 在 Anthropic 版权案判决认定盗版书籍训练可能违法、但购…",
+          "aihot": "https://aihot.news/items/pxpttlfermmst3y8p0twysdi8",
+          "original": "https://www.404media.co/this-is-how-meta-planned-to-buy-and-destroy-millions-of-books-to-train-ai/",
+          "score": 90
+        },
+        {
+          "num": 13,
+          "section": "industry",
+          "title": "千问随 Apple 智能在中国正式上线，用户可经 Siri 调用",
+          "source": "公众号：千问APP（阿里）",
+          "time": "12月15日 09:31（收录）",
+          "summary": "12月15日 Apple 智能在中国正式上线，支持符合条件的 iPhone、iPad 和 Mac 机型，用户可通过 S…",
+          "aihot": "https://aihot.news/items/dtz3ls0zx7x4abl1gnr76hhs3",
+          "original": "https://mp.weixin.qq.com/s/OcB7x2rW384MjDGtoHlwAw",
+          "score": 80
+        },
+        {
+          "num": 45,
+          "section": "industry",
+          "title": "Meta Project Vellum：考虑收购书店并雇承包商扫描销毁300万本书训练AI",
+          "source": "404 Media（RSS）",
+          "time": "12月15日 01:20（收录）",
+          "summary": "新公开的法庭文件显示，Meta 的 Project Vellum 图书扫描项目计划在得州一处超级站点扫描并销毁至少30…",
+          "aihot": "https://aihot.news/items/cl7ofld5o1suivj846tc0q52w",
+          "original": "https://www.404media.co/meta-project-vellum/",
+          "score": 79
+        },
+        {
+          "num": 14,
+          "section": "industry",
+          "title": "Oracle 称其 AI 基建资金已落实至 2030 财年，单季负自由现金流达 $24.4 billion",
+          "source": "TechCrunch：AI（RSS）",
+          "time": "12月15日 09:23（收录）",
+          "summary": "Oracle 在 2027 财年二季报中表示其 2027 至 2030 财年的 AI 基建投资已全部落实资金（不含现有…",
+          "aihot": "https://aihot.news/items/w9ani9p0i9092vf44hfg1ngmg",
+          "original": "https://techcrunch.com/2026/12/14/oracle-thumbs-its-nose-at-ai-bears-says-its-fully-funded-through-2030-for-its-ai-build-out/",
+          "score": 77
+        },
+        {
+          "num": 22,
+          "section": "industry",
+          "title": "Apple 因隐私争议推迟 Apple Watch 的 Live Rewind 与 Siri Recap 功能",
+          "source": "404 Media（RSS）",
+          "time": "12月15日 06:26（收录）",
+          "summary": "Apple 宣布推迟 Apple Watch 的 Live Rewind 和 Siri Recap 两项 AI 听音功…",
+          "aihot": "https://aihot.news/items/iffidgp9tsro7uf1400nq0kl0",
+          "original": "https://www.404media.co/apple-watch-siri-recap-live-rewind-delayed-privacy/",
+          "score": 77
+        },
+        {
+          "num": 20,
+          "section": "industry",
+          "title": "微软 IIS 漏洞曝出后美国约 80 个政府机构遭 AI 黑客攻击",
+          "source": "IT之家·人工智能",
+          "time": "12月15日 07:36（收录）",
+          "summary": "路透社报道称，黑客利用微软 IIS 软件近期曝光的漏洞并借助 AI 工具，攻击了 NASA、能源部、专利商标局等约 8…",
+          "aihot": "https://aihot.news/items/c3q0k2k4aux7z1zp2mtot3kmq",
+          "original": "https://www.ithome.com/1/041/828.htm",
+          "score": 76
+        },
+        {
+          "num": 50,
+          "section": "industry",
+          "title": "诉讼文件披露 Meta Project Vellum 曾计划购买并扫描 2000 万本书训练 AI",
+          "source": "The Verge：AI（RSS）",
+          "time": "12月15日 00:18（收录）",
+          "summary": "据 Politico 报道，Meta 版权诉讼中曝光的内部文件披露了 Project Vellum 计划，拟在数月内购…",
+          "aihot": "https://aihot.news/items/hkkb72qoaxobkkbvoz04gyif9",
+          "original": "https://www.theverge.com/tech/1055677/meta-project-vellum-book-scanning",
+          "score": 76
+        },
+        {
+          "num": 18,
+          "section": "industry",
+          "title": "Oracle 宣布得州阿比林 GW 级 AI 数据中心园区竣工",
+          "source": "IT之家·人工智能",
+          "time": "12月15日 08:34（收录）",
+          "summary": "Oracle 在 FY2027Q2 财报中宣布，位于美国得克萨斯州阿比林的 GW 级 AI 数据中心园区已竣工，并正提…",
+          "aihot": "https://aihot.news/items/ecpj4vv6v2xz4m59i9k755irb",
+          "original": "https://www.ithome.com/1/041/843.htm",
+          "score": 75
+        },
+        {
+          "num": 16,
+          "section": "industry",
+          "title": "Oracle 提前交付 OpenAI 得州园区",
+          "source": "X：Rohan Paul (@rohanpaul_ai)",
+          "time": "12月15日 08:40（收录）",
+          "summary": "Oracle 提前完成得州 Abilene 吉瓦级园区，云基础设施收入增长 146% 至 $10B。 该园区支撑 Op…",
+          "aihot": "https://aihot.news/items/g8jwgaodusaexguqwmma1db6a",
+          "original": "https://x.com/rohanpaul_ai/status/2132629630993813808",
+          "score": 74
+        },
+        {
+          "num": 17,
+          "section": "industry",
+          "title": "Cloudflare 签 7 年 86 亿美元 CPU 算力协议",
+          "source": "X：Rohan Paul (@rohanpaul_ai)",
+          "time": "12月15日 08:40（收录）",
+          "summary": "Cloudflare 与一家未具名的美国 AI 公司签署 7 年期、总额超 86 亿美元的 CPU 算力供应协议，其中…",
+          "aihot": "https://aihot.news/items/xhh2uy4zen0zjyfujg6fsm7bd",
+          "original": "https://x.com/rohanpaul_ai/status/2132630535428247976",
+          "score": 73
+        }
+      ]
+    },
+    {
+      "key": "papers",
+      "label": "论文研究",
+      "color": "#3b82f6",
+      "count": 10,
+      "cards": [
+        {
+          "num": 5,
+          "section": "papers",
+          "title": "Anthropic 发布智能体团队规模化研究报告",
+          "source": "Anthropic：The Institute（旗舰研究长文 · 网页）",
+          "time": "12月15日 15:46（收录）",
+          "summary": "Anthropic 发布关于规模化智能体团队的研究长文，称截至 2026 年 10 月内部平台约有 43,000 个智…",
+          "aihot": "https://aihot.news/items/bv46ydj3kaw23qpp6k5zebenc",
+          "original": "https://www.anthropic.com/institute/scaling-agents",
+          "score": 74
+        },
+        {
+          "num": 3,
+          "section": "papers",
+          "title": "Anthropic Economic Index 报告：AI 高暴露行业生产率增长加速但失业与薪资未见变化",
+          "source": "Anthropic：Research（发表成果 · 网页）",
+          "time": "12月15日 18:07（收录）",
+          "summary": "Anthropic 发布新一期 Economic Index 报告，追踪 AI 对美国劳动力市场的经济影响。自 202…",
+          "aihot": "https://aihot.news/items/vsidesorf9n9q35humm5ocpns",
+          "original": "https://www.anthropic.com/research/economic-index-december-2026-report",
+          "score": 69
+        },
+        {
+          "num": 38,
+          "section": "papers",
+          "title": "Amazon 论文：最小改动提示词让编码 Agent 补丁缩小 40%",
+          "source": "X：Rohan Paul (@rohanpaul_ai)",
+          "time": "12月15日 01:57（收录）",
+          "summary": "Amazon 一篇新论文发现，AI 编码 Agent 写出的代码远超任务所需，常额外添加未被要求的测试和文档。研究在…",
+          "aihot": "https://aihot.news/items/bwbz3g09aqu54d08ecmb73r8w",
+          "original": "https://x.com/rohanpaul_ai/status/2132530146477556102",
+          "score": 69
+        },
+        {
+          "num": 33,
+          "section": "papers",
+          "title": "Artificial Analysis 发布 ATLAS-Finance 金融建模评测：GPT-6.3 Astra 通过率最高但仅 29.3%",
+          "source": "Artificial Analysis 完整文章（网页）",
+          "time": "12月15日 03:04（收录）",
+          "summary": "Artificial Analysis 发布 ATLAS-Finance 金融建模评测，用 100 个 Excel 建…",
+          "aihot": "https://aihot.news/items/m0acvp1070uiik0x7ldv329o2",
+          "original": "https://artificialanalysis.ai/articles/atlas-finance-aa",
+          "score": 68
+        },
+        {
+          "num": 9,
+          "section": "papers",
+          "title": "Baseten 开源 Nibbling：Inkling 2 Small 的后训练配方与权重",
+          "source": "Baseten Base Labs：模型研究",
+          "time": "12月15日 11:30（收录）",
+          "summary": "Baseten 开源了基于 Thinking Machines 的 Inkling 2 Small 后训练得到的 Ni…",
+          "aihot": "https://aihot.news/items/nn4s0ozkbo71qfbr7xj01erhe",
+          "original": "https://labs.baseten.co/articles/nibbling-open-source-post-training",
+          "score": 67
+        },
+        {
+          "num": 10,
+          "section": "papers",
+          "title": "Artificial Analysis：推理努力对模型得分影响可超过模型间差距",
+          "source": "X：Artificial Analysis (@ArtificialAnlys)",
+          "time": "12月15日 10:44（收录）",
+          "summary": "Artificial Analysis 发布分析：同一模型在不同推理努力（effort）级别的 Intelligenc…",
+          "aihot": "https://aihot.news/items/brlzwc0lupf3k8e83cfvikz4y",
+          "original": "https://x.com/ArtificialAnlys/status/2132666233858539805",
+          "score": 66
+        },
+        {
+          "num": 12,
+          "section": "papers",
+          "title": "DeepMind 论文：视频模型可从提示词示例学习新任务",
+          "source": "X：Rohan Paul (@rohanpaul_ai)",
+          "time": "12月15日 09:42（收录）",
+          "summary": "Google DeepMind 新论文发现，现成的视频模型无需改动权重，仅靠提示词中的少量示例就能学会新任务。在颜色交…",
+          "aihot": "https://aihot.news/items/cj6grap7xkfwy38aid484q3th",
+          "original": "https://x.com/rohanpaul_ai/status/2132645566119358579",
+          "score": 66
+        },
+        {
+          "num": 35,
+          "section": "papers",
+          "title": "Arena 安全榜扩展至 39 个专有与开放权重模型",
+          "source": "X：Arena (@arena)",
+          "time": "12月15日 02:27（收录）",
+          "summary": "Arena.ai 将安全排行榜扩展至专有模型，覆盖 15 家实验室的 39 个模型，其中 17 个专有、22 个开放权…",
+          "aihot": "https://aihot.news/items/mnt5mxineia3by0csf96x2j9u",
+          "original": "https://x.com/arena/status/2132540347544908043",
+          "score": 66
+        },
+        {
+          "num": 46,
+          "section": "papers",
+          "title": "Microsoft 研究发现 Claude Opus 5.5 仅改 0.04–0.39% 权重即可移除 Qwen3-14B 与 Qwen3.5-27B 的拒绝行为，但 Fool's Gold 防御仍然有效",
+          "source": "Microsoft Research 博客（RSS）",
+          "time": "12月15日 01:13（收录）",
+          "summary": "Microsoft Azure 研究人员让 Claude Opus 5.5 通过 MCP 工具直接编辑权重，仅改动 0…",
+          "aihot": "https://aihot.news/items/hvw8vgsunz0boqvvgue1ujs3l",
+          "original": "https://www.microsoft.com/en-us/research/blog/small-model-edits-can-remove-ai-refusal-behavior-but-a-training-based-defense-persists/",
+          "score": 65
+        },
+        {
+          "num": 11,
+          "section": "papers",
+          "title": "UPenn 与 OpenAI 提出 textGrain 文本水印",
+          "source": "X：Rohan Paul (@rohanpaul_ai)",
+          "time": "12月15日 10:13（收录）",
+          "summary": "UPenn 与 OpenAI 的论文提出 textGrain 文本水印，在保持回答多样性的同时仍可被检测。该方法按 t…",
+          "aihot": "https://aihot.news/items/ps9s0ivp0i8iap8ye21fqtjvo",
+          "original": "https://x.com/rohanpaul_ai/status/2132653115812048940",
+          "score": 63
+        }
+      ]
+    },
+    {
+      "key": "tips",
+      "label": "技巧与观点",
+      "color": "#8b5cf6",
+      "count": 10,
+      "cards": [
+        {
+          "num": 36,
+          "section": "tips",
+          "title": "Apple 27.3 软件更新带来 Siri AI 10 项实用技巧，新增四种语言支持",
+          "source": "Apple：Newsroom（RSS）",
+          "time": "12月15日 02:23（收录）",
+          "summary": "Apple 发布 27.3 软件更新，Siri AI 新增邮件批量整理（单次最多 1000 封）、照片整理、日历冲突改…",
+          "aihot": "https://aihot.news/items/oa9pxaczgofbue8lw0a2xropy",
+          "original": "https://www.apple.com/newsroom/2026/12/things-to-try-with-siri-ai/",
+          "score": 83
+        },
+        {
+          "num": 37,
+          "section": "tips",
+          "title": "Grok 发布指南：围绕智能体重塑软件开发生命周期",
+          "source": "Grok：News（网页）",
+          "time": "12月15日 02:02（收录）",
+          "summary": "Grok 发布指南，讲解如何围绕智能体能力重塑 SDLC，而不是把人类流程硬套到智能体上。核心观点包括把代码库当作智能…",
+          "aihot": "https://aihot.news/items/lf8nqctjkan0dio755s92t045",
+          "original": "https://grok.com/news/reinvent-the-sdlc-around-superintelligence",
+          "score": 79
+        },
+        {
+          "num": 6,
+          "section": "tips",
+          "title": "Addy Osmani 分享用 Claude Code 构建应用的 10 条实践方法",
+          "source": "X：Addy Osmani (@addyosmani)",
+          "time": "12月15日 15:23（收录）",
+          "summary": "Addy Osmani 以用 Claude Code 开发的滑雪游戏 Shred The Halls 为例，讲解自己构…",
+          "aihot": "https://aihot.news/items/s1mh7gnyoxtndgpp8nkrk1zth",
+          "original": "https://x.com/addyosmani/status/2132737146096353512",
+          "score": 78
+        },
+        {
+          "num": 21,
+          "section": "tips",
+          "title": "用提示词重构仓库 SDLC，让编码 Agent 可靠交付",
+          "source": "X：Eric Zakariasson (@ericzakariasson)",
+          "time": "12月15日 06:36（收录）",
+          "summary": "Eric Zakariasson 分享一段提示词，让编码 Agent 审计仓库的软件开发生命周期：把约束尽量上移到代码…",
+          "aihot": "https://aihot.news/items/x15333ogcbx255060hn56t4rq",
+          "original": "https://x.com/ericzakariasson/status/2132605256504955043",
+          "score": 73
+        },
+        {
+          "num": 40,
+          "section": "tips",
+          "title": "OpenAI 开发者演示如何用 GPT-6.3 Astra 打造带全局光照的浏览器写实游戏 Afterlight",
+          "source": "OpenAI Developers：Blog（网页）",
+          "time": "12月15日 01:49（收录）",
+          "summary": "OpenAI 开发者分享用 GPT-6.3 Astra 在 Codex 中从零构建浏览器第一人称写实场景 Afterl…",
+          "aihot": "https://aihot.news/items/ec2ud6y2b664nfiovn7rlzpsp",
+          "original": "https://developers.openai.com/blog/building-afterlight-with-astra",
+          "score": 73
+        },
+        {
+          "num": 19,
+          "section": "tips",
+          "title": "Kimi K3.1 Pro 与 DeepSeek V4.1 Flash 推理平台对比指南",
+          "source": "MarkTechPost（RSS）",
+          "time": "12月15日 08:29（收录）",
+          "summary": "MarkTechPost 对比了 Kimi K3.1 Pro 与 DeepSeek V4.1 Flash 在 Open…",
+          "aihot": "https://aihot.news/items/jtpo478of5fi81168x4x79wkw",
+          "original": "https://www.marktechpost.com/2026/12/14/best-inference-platforms-kimi-k3-1-pro-deepseek-v4-1-flash/",
+          "score": 69
+        },
+        {
+          "num": 8,
+          "section": "tips",
+          "title": "Tokedex 在编码 Agent 中的快速上手",
+          "source": "X：Artificial Analysis (@ArtificialAnlys)",
+          "time": "12月15日 13:19（收录）",
+          "summary": "Artificial Analysis 介绍了开源路由与 token 管理网关 Tokedex 在 Claude Co…",
+          "aihot": "https://aihot.news/items/gibmbx918n77rjyvd8lccbr2s",
+          "original": "https://x.com/ArtificialAnlys/status/2132700126674379254",
+          "score": 67
+        },
+        {
+          "num": 29,
+          "section": "tips",
+          "title": "如何将 Claude 加入通话",
+          "source": "X：Ado Kukic（Anthropic 开发者关系，Claude Code） (@adocomplete)",
+          "time": "12月15日 04:01（收录）",
+          "summary": "如何将 Claude 加入通话： https://support.claude.com/en/articles/183…",
+          "aihot": "https://aihot.news/items/tnt9v82pe5rtoknkrmuuz542w",
+          "original": "https://x.com/adocomplete/status/2132566300807545119",
+          "score": 60
+        },
+        {
+          "num": 47,
+          "section": "tips",
+          "title": "Google Cloud 上为 AI Agent 实现撤销：Command-Z 实践",
+          "source": "Google AI（DEV 专栏）",
+          "time": "12月15日 00:56（收录）",
+          "summary": "Google AI 开发者 Patrick Kelly 分享开源起步库 Command-Z，在 Google Clou…",
+          "aihot": "https://aihot.news/items/fo3an201p2513vbw6u314shnu",
+          "original": "https://dev.to/googleai/command-z-undo-for-ai-agents-on-google-cloud-8h4",
+          "score": 60
+        },
+        {
+          "num": 25,
+          "section": "tips",
+          "title": "Claude Code 压缩历史消息的做法",
+          "source": "X：Ado Kukic（Anthropic 开发者关系，Claude Code） (@adocomplete)",
+          "time": "12月15日 05:03（收录）",
+          "summary": "发送你的历史记录并附带压缩指令：{type: \"summarize\"}。你会得到一个压缩块和 stop_reason…",
+          "aihot": "https://aihot.news/items/i2cm2c9azvjiowjgodd9uqcfj",
+          "original": "https://x.com/adocomplete/status/2132581406421512532",
+          "score": 57
+        }
+      ]
+    }
+  ],
+  "hotTopics": {
+    "updatedAt": "2026-12-15 18:55",
+    "count": 10,
+    "items": [
+      {
+        "rank": 1,
+        "title": "OpenAI 推出 Skydive：语音操控 Mac 电脑",
+        "source": "OpenAI 官网动态",
+        "signal": 58,
+        "sources": 7,
+        "sourceNames": [
+          "IT之家·人工智能",
+          "X：ChatGPT (@ChatGPT)",
+          "The Decoder：AI News（RSS）",
+          "X：Rohan Paul (@rohanpaul_ai)",
+          "TechCrunch：AI（RSS）",
+          "The Verge：AI（RSS）",
+          "Every：最新文章（网页）"
+        ],
+        "aihot": "https://aihot.news/items/bmyeqhrjzv7kug05nh2vpkmmo",
+        "story": "https://aihot.news/story/628686ae-fc7b-4791-ae43-4432834cb19e",
+        "original": "https://openai.com/index/meet-skydive"
+      },
+      {
+        "rank": 2,
+        "title": "DeepSeek 发布 V4.1-Flash-1214，强化电脑操作与并行工具调用",
+        "source": "DeepSeek：API 更新日志",
+        "signal": 46,
+        "sources": 11,
+        "sourceNames": [
+          "IT之家·人工智能",
+          "X：Tencent WorkBuddy (@WorkBuddy_AI)",
+          "X：Unsloth (@UnslothAI)",
+          "X：OpenRouter (@OpenRouter)",
+          "X：Arena (@arena)",
+          "MarkTechPost（RSS）",
+          "X：opencode (@opencode)",
+          "The Decoder：AI News（RSS）"
+        ],
+        "aihot": "https://aihot.news/items/u6hvs5td40v3gdd4s3frj82pj",
+        "story": "https://aihot.news/story/1a63dfee-0634-4ca0-93c1-8a9749200751",
+        "original": "https://api-docs.deepseek.com/zh-cn/updates/#deepseek-v41-flash-1214-更新"
+      },
+      {
+        "rank": 3,
+        "title": "Google 改版 Gemini 智能体并新增 Agent 标签页",
+        "source": "X：Gemini (@GeminiApp)",
+        "signal": 21,
+        "sources": 5,
+        "sourceNames": [
+          "IT之家·人工智能",
+          "X：Sundar Pichai (@sundarpichai)",
+          "X：Rohan Paul (@rohanpaul_ai)",
+          "Ars Technica：AI（RSS）",
+          "The Verge：AI（RSS）"
+        ],
+        "aihot": "https://aihot.news/items/q9n0abof5x8p52jx77ixuaccb",
+        "story": "https://aihot.news/story/18301055-14a2-476f-909a-ef87c404f6f7",
+        "original": "https://x.com/GeminiApp/status/2132522045238051174"
+      },
+      {
+        "rank": 4,
+        "title": "法庭文件披露Meta秘密扫描图书项目",
+        "source": "404 Media（RSS）",
+        "signal": 9,
+        "sources": 4,
+        "sourceNames": [
+          "IT之家·人工智能",
+          "404 Media（RSS）",
+          "The Verge：AI（RSS）",
+          "The Decoder：AI News（RSS）"
+        ],
+        "aihot": "https://aihot.news/items/pxpttlfermmst3y8p0twysdi8",
+        "story": "https://aihot.news/story/1a7b90f9-5fcd-4a78-a78d-6ebe10ca77b6",
+        "original": "https://www.404media.co/this-is-how-meta-planned-to-buy-and-destroy-millions-of-books-to-train-ai/"
+      },
+      {
+        "rank": 5,
+        "title": "Claude 推出手机主屏小组件 beta 版",
+        "source": "Claude：Blog（网页）",
+        "signal": 10,
+        "sources": 3,
+        "sourceNames": [
+          "IT之家·人工智能",
+          "X：Addy Osmani (@addyosmani)",
+          "Claude 应用发布说明"
+        ],
+        "aihot": "https://aihot.news/items/jzgpu4ylpv71667cqkn2damj2",
+        "story": "https://aihot.news/story/30fbdb7f-15f2-4392-a176-90e8189b69a0",
+        "original": "https://claude.com/blog/make-widgets"
+      },
+      {
+        "rank": 6,
+        "title": "Perplexity 年终数据：营收增 4.5 倍，估值 350 亿美元",
+        "source": "TechCrunch：AI（RSS）",
+        "signal": 8,
+        "sources": 4,
+        "sourceNames": [
+          "IT之家·人工智能",
+          "TechCrunch：AI（RSS）",
+          "X：Rohan Paul (@rohanpaul_ai)",
+          "X：Aravind Srinivas（Perplexity CEO） (@AravSrinivas)"
+        ],
+        "aihot": "https://aihot.news/items/gidue7wfu4f80v5tp9ea205xj",
+        "story": "https://aihot.news/story/4385e527-d75e-4e45-9917-da455d9e9446",
+        "original": "https://techcrunch.com/2026/12/14/perplexity-raises-at-35-billion-valuation-with-participation-from-nvidia/"
+      },
+      {
+        "rank": 7,
+        "title": "韩国“全民 AI”上线，性能说法遭评测质疑",
+        "source": "The Decoder：AI News（RSS）",
+        "signal": 11,
+        "sources": 2,
+        "sourceNames": [
+          "IT之家·人工智能",
+          "The Decoder：AI News（RSS）"
+        ],
+        "aihot": "https://aihot.news/items/lzkpa0hljgbxlzhrp3e3regaz",
+        "story": "https://aihot.news/story/87fee9f7-589e-4f6c-8c82-88774cadeebd",
+        "original": "https://the-decoder.com/south-korea-launches-free-government-backed-ai-service-to-rival-chatgpt/"
+      },
+      {
+        "rank": 8,
+        "title": "OpenAI 发布 GPT-6.3 Astra，付费套餐用量提升 3 倍",
+        "source": "OpenAI 官网动态",
+        "signal": 10,
+        "sources": 4,
+        "sourceNames": [
+          "IT之家·人工智能",
+          "X：Artificial Analysis (@ArtificialAnlys)",
+          "X：Arena (@arena)",
+          "Simon Willison 博客"
+        ],
+        "aihot": "https://aihot.news/items/mz54uur4c8h4i2f5qi6j6zn5d",
+        "story": "https://aihot.news/story/efef26d9-76ad-48e2-970d-ed4dd1b520d2",
+        "original": "https://openai.com/index/introducing-gpt-6-3-astra/"
+      },
+      {
+        "rank": 9,
+        "title": "可灵发布 Kling 4.5 Preview 视频模型",
+        "source": "X：可灵 Kling AI (@Kling_ai)",
+        "signal": 7,
+        "sources": 4,
+        "sourceNames": [
+          "X：可灵 Kling AI (@Kling_ai)",
+          "X：Krea AI (@krea_ai)",
+          "X：fal (@fal)",
+          "IT之家·人工智能"
+        ],
+        "aihot": "https://aihot.news/items/znqcu4aylkpngn8lw72topfp6",
+        "story": "https://aihot.news/story/b4363c02-4f32-469b-b35d-5b81dc5232c6",
+        "original": "https://x.com/Kling_ai/status/2132491106470564172"
+      },
+      {
+        "rank": 10,
+        "title": "海光信息深算四号DCU送样",
+        "source": "IT之家·人工智能",
+        "signal": 7,
+        "sources": 1,
+        "sourceNames": [
+          "IT之家·人工智能"
+        ],
+        "aihot": "https://aihot.news/items/x4facxbc0gm5pyiosjg89hbcd",
+        "story": "https://aihot.news/story/56e3e7d2-df3a-460d-8d0c-523d760a0edd",
+        "original": "https://www.ithome.com/1/041/745.htm"
+      }
+    ]
+  }
+};
+const app = document.getElementById('app');
+const nav = document.getElementById('nav');
+document.getElementById('heroDate').textContent = DATA.meta.heroDate;
+document.getElementById('heroTotal').textContent = DATA.meta.total;
+document.getElementById('footTotal').textContent = DATA.meta.total;
+const srcEl = document.getElementById('footSource');
+/* 页脚署名：只显示来源名称（可点击跳转源站），不再裸露 URL 文本 */
+srcEl.textContent = DATA.meta.sourceName;
+srcEl.href = DATA.meta.sourceUrl;
+document.getElementById('footGen').textContent = DATA.meta.generatedNote;
+document.getElementById('footNote').textContent =
+  '说明：卡片时间为条目在北京时间的发布/发现时间（慢推信源标注「收录」）；按时间轴倒序全局连续编号。';
+
+const hs = document.getElementById('heroStats');
+const sectionGrids = {};
+const sectionRefs = {};
+const sectionPills = {};
+
+DATA.sections.forEach(s => {
+  const el = document.createElement('div');
+  el.className = 'stat';
+  const dot = document.createElement('span');
+  dot.className = 'dot'; dot.style.background = s.color;
+  const label = document.createElement('span'); label.textContent = s.label;
+  const num = document.createElement('b'); num.textContent = s.count;
+  el.append(dot, label, num);
+  hs.appendChild(el);
+});
+
+DATA.sections.forEach(s => {
+  const a = document.createElement('a');
+  a.href = '#sec-' + s.key;
+  a.dataset.key = s.key;
+  a.style.setProperty('--active-bg', s.color);
+  const label = document.createElement('span'); label.textContent = s.label;
+  const c = document.createElement('span'); c.className = 'c'; c.textContent = s.count;
+  a.append(label, c);
+  nav.appendChild(a);
+});
+
+// AI 热点榜 导航项（插到分类导航最前面）
+const hotNav = document.createElement('a');
+hotNav.href = '#sec-hot';
+hotNav.dataset.key = 'hot';
+hotNav.style.setProperty('--active-bg', '#f97316');
+hotNav.textContent = 'AI 热点榜（48 小时内）';
+if (nav.firstChild) nav.insertBefore(hotNav, nav.firstChild); else nav.appendChild(hotNav);
+
+renderHot();
+
+DATA.sections.forEach(s => {
+  const sec = document.createElement('section');
+  sec.className = 'section';
+  sec.id = 'sec-' + s.key;
+  /* scroll-margin-top 改由 CSS 控制（含响应式媒体查询） */
+  const head = document.createElement('div');
+  head.className = 'sec-head';
+  const bar = document.createElement('div'); bar.className = 'bar'; bar.style.background = s.color;
+  const h2 = document.createElement('h2'); h2.textContent = s.label;
+  const pill = document.createElement('span'); pill.className = 'pill'; pill.textContent = s.count + ' 条';
+  sectionPills[s.key] = pill;
+  head.append(bar, h2, pill);
+  sec.appendChild(head);
+  const grid = document.createElement('div'); grid.className = 'grid';
+  sec.appendChild(grid);
+  sectionGrids[s.key] = grid;
+  sectionRefs[s.key] = sec;
+  app.appendChild(sec);
+});
+
+let sortMode = 'score';
+// 显示条数档位：数据驱动，后续加档只需在数组里加一个数（如 20）。
+const TOP_OPTIONS = [10, 5];
+let topN = TOP_OPTIONS[0];
+
+function cardEl(card, displayNum, color) {
+  const c = document.createElement('article'); c.className = 'card';
+  const num = document.createElement('div'); num.className = 'num';
+  num.style.background = color; num.textContent = '#' + displayNum;
+  c.appendChild(num);
+  const title = document.createElement('a'); title.className = 'title';
+  title.textContent = card.title;
+  const titleHref = card.aihot || card.original;
+  if (titleHref) { title.href = titleHref; title.target = '_blank'; title.rel = 'noopener noreferrer'; }
+  c.appendChild(title);
+  const meta = document.createElement('div'); meta.className = 'meta-row';
+  if (card.source) {
+    const chip = document.createElement('span'); chip.className = 'chip';
+    chip.textContent = '来源 · ' + card.source;
+    meta.appendChild(chip);
+  }
+  if (card.score > 0) {
+    const sc = document.createElement('span'); sc.className = 'score-badge';
+    sc.textContent = '评分 ' + card.score;
+    meta.appendChild(sc);
+  }
+  c.appendChild(meta);
+  const sum = document.createElement('p'); sum.className = 'summary';
+  sum.textContent = card.summary; c.appendChild(sum);
+  const foot = document.createElement('div'); foot.className = 'foot';
+  const time = document.createElement('span'); time.className = 'time';
+  time.textContent = card.time ? (card.time + ' 北京时间') : '';
+  foot.appendChild(time);
+  const readHref = card.original || card.aihot;
+  if (readHref) {
+    const read = document.createElement('a'); read.className = 'read';
+    read.textContent = '阅读原文 →';
+    read.href = readHref; read.target = '_blank'; read.rel = 'noopener noreferrer';
+    foot.appendChild(read);
+  }
+  c.appendChild(foot);
+  return c;
+}
+
+function renderHot() {
+  const ht = DATA.hotTopics;
+  const sec = document.createElement('section');
+  sec.className = 'hot';
+  sec.id = 'sec-hot';
+  /* scroll-margin-top 改由 CSS 控制（含响应式媒体查询） */
+  const head = document.createElement('div');
+  head.className = 'hot-head';
+  const bar = document.createElement('div'); bar.className = 'bar';
+  const h2 = document.createElement('h2'); h2.textContent = 'AI 热点榜（48 小时内）';
+  const pill = document.createElement('span'); pill.className = 'pill';
+  pill.textContent = (ht && ht.items.length) ? (ht.items.length + ' 条 · 近 48 小时') : '暂无';
+  head.append(bar, h2, pill);
+  sec.appendChild(head);
+  const list = document.createElement('div'); list.className = 'hot-list';
+  if (!ht || !ht.items.length) {
+    const empty = document.createElement('div'); empty.className = 'empty';
+    empty.textContent = '数据源近 48 小时暂无热点榜产出，可先浏览下方分类资讯。';
+    list.appendChild(empty);
+  } else {
+    ht.items.forEach(it => {
+      const row = document.createElement('div'); row.className = 'hot-row';
+      const rank = document.createElement('div');
+      rank.className = 'hot-rank' + (it.rank <= 3 ? ' top' : '');
+      rank.textContent = it.rank;
+      const main = document.createElement('div'); main.className = 'hot-main';
+      const title = document.createElement('a'); title.className = 'hot-title';
+      title.textContent = it.title;
+      /* 标题 → aihot 聚合页（与模型卡片口径一致），original 交由「阅读原文」承载 */
+      const href = it.aihot || it.original;
+      if (href) { title.href = href; title.target = '_blank'; title.rel = 'noopener noreferrer'; }
+      main.appendChild(title);
+      const meta = document.createElement('div'); meta.className = 'hot-meta';
+      if (it.source) {
+        const s = document.createElement('span'); s.className = 'hot-src';
+        s.textContent = '来源 · ' + it.source;
+        meta.appendChild(s);
+      }
+      /* 阅读原文：优先 original（真实出处），缺失时回退 aihot 聚合页 */
+      const readHref = it.original || it.aihot;
+      if (readHref) {
+        const rd = document.createElement('a'); rd.className = 'hot-read';
+        rd.textContent = '阅读原文 →'; rd.href = readHref;
+        rd.target = '_blank'; rd.rel = 'noopener noreferrer';
+        meta.appendChild(rd);
+      }
+      main.appendChild(meta);
+      row.append(rank, main);
+      list.appendChild(row);
+    });
+  }
+  sec.appendChild(list);
+  app.appendChild(sec);
+  sectionRefs['hot'] = sec;
+}
+
+function render() {
+  let counter = 0;
+  DATA.sections.forEach(s => {
+    const cards = s.cards.slice();
+    if (sortMode === 'score') {
+      cards.sort((a, b) => (b.score ?? -1) - (a.score ?? -1));
+    } else {
+      cards.sort((a, b) => a.num - b.num);
+    }
+    const shown = cards.slice(0, topN);
+    const pill = sectionPills[s.key];
+    if (pill) pill.textContent = shown.length + ' / ' + cards.length + ' 条';
+    const grid = sectionGrids[s.key];
+    grid.innerHTML = '';
+    if (shown.length === 0) {
+      const empty = document.createElement('div'); empty.className = 'empty';
+      empty.textContent = '本期暂无「' + s.label + '」相关条目。';
+      grid.appendChild(empty);
+      return;
+    }
+    shown.forEach(card => {
+      counter++;
+      grid.appendChild(cardEl(card, counter, s.color));
+    });
+  });
+  const hint = document.getElementById('toolHint');
+  if (hint) {
+    hint.textContent = '每类显示前 ' + topN + ' 条 · 当前 ' + counter + ' 条 · 热点榜不参与';
+  }
+}
+
+const sortSel = document.getElementById('sortSel');
+const topSel = document.getElementById('topSel');
+if (topSel) {
+  TOP_OPTIONS.forEach(n => {
+    const o = document.createElement('option');
+    o.value = String(n); o.textContent = '显示 · Top ' + n;
+    if (n === topN) o.selected = true;
+    topSel.appendChild(o);
+  });
+  topSel.addEventListener('change', e => { topN = parseInt(e.target.value, 10) || TOP_OPTIONS[0]; render(); });
+}
+if (sortSel) sortSel.addEventListener('change', e => { sortMode = e.target.value; render(); });
+
+render();
+
+function syncNavOffset(){
+  const sn = document.querySelector('.site-nav');
+  if (sn) document.documentElement.style.setProperty('--navh', sn.offsetHeight + 'px');
+  const nv = document.getElementById('nav');
+  if (nv) document.documentElement.style.setProperty('--nav2h', nv.offsetHeight + 'px');
+  const rail = document.querySelector('.rail');
+  if (rail) document.documentElement.style.setProperty('--railh', rail.offsetHeight + 'px');
+}
+syncNavOffset();
+window.addEventListener('resize', syncNavOffset);
+window.addEventListener('load', syncNavOffset);
+
+const navLinks = Array.from(nav.querySelectorAll('a'));
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(a => a.classList.toggle('active', a.dataset.key === e.target.id.replace('sec-', '')));
+    }
+  });
+}, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+DATA.sections.forEach(s => { obs.observe(sectionRefs[s.key]); });
+if (sectionRefs['hot']) obs.observe(sectionRefs['hot']);
+</script>
+</body>
+</html>
