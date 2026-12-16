@@ -82,7 +82,10 @@ function esc(s) {
 
 function card(it) {
   const cc = CAT[it.sectionLabel] || ["#6366f1", "#f1f3f8", "#6b7280"];
-  return '<a class="news-card" style="--c:' + cc[0] + ';--c-bg:' + cc[1] + ';--c-ink:' + cc[2] + '" href="/days/' + esc(it.date) + '/">' +
+  // 2026-12-16 修复既有 bug：此前直接拼带横杠日期（/days/2026-12-15/）会 fallback 首页；
+  // 现优先用 data.json 的 issueUrl（新期为嵌套 /days/YYYY/MM/DD/），旧数据兜底去横杠平铺
+  const u = it.issueUrl || ('/days/' + String(it.date).replace(/-/g, '') + '/');
+  return '<a class="news-card" style="--c:' + cc[0] + ';--c-bg:' + cc[1] + ';--c-ink:' + cc[2] + '" href="' + esc(u) + '">' +
     '<div class="nc-top"><span class="nc-cat">' + esc(it.sectionLabel) + '</span>' +
     '<span class="nc-score">★ ' + it.score + '</span></div>' +
     '<div class="nc-title">' + esc(it.title) + '</div>' +
