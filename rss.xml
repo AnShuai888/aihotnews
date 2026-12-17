@@ -5,10 +5,17 @@
     <link>https://aihot.space/</link>
     <description>AIhot 每日聚合全球 AI 产品、行业、论文与技巧热点，按北京时间整理，一分钟看懂 AI 圈。每日一期精选。</description>
     <language>zh-cn</language>
-    <lastBuildDate>Wed, 16 Dec 2026 11:18:05 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 10:47:24 GMT</lastBuildDate>
     <generator>AIhot gen_rss</generator>
     <atom:link xmlns:atom="http://www.w3.org/2005/Atom" href="https://aihot.space/rss.xml" rel="self" type="application/rss+xml"/>
-    <pubDate>Wed, 16 Dec 2026 01:00:00 GMT</pubDate>
+    <pubDate>Thu, 17 Dec 2026 01:00:00 GMT</pubDate>
+    <item>
+      <title>AIhot 每日 AI 精选 · 2026-12-17</title>
+      <link>https://aihot.space/days/2026/12/17/</link>
+      <guid isPermaLink="true">https://aihot.space/days/2026/12/17/</guid>
+      <pubDate>Thu, 17 Dec 2026 01:00:00 GMT</pubDate>
+      <description><h2>AIhot 每日 AI 精选 · 2026-12-17</h2><p>当日按评分精选的 AI 热点（共 50 条）：</p><ul><li><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/">Google 发布 Gemini Live 1 与全双工模型 Gemini Live Duplex 1</a> · Google Blog：AI（RSS） · 模型发布/更新</li><li><a href="https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/">Google DeepMind 发布 Gemini Live 1 与全双工模型 Gemini Live Duplex 1</a> · Google DeepMind：Blog（RSS） · 模型发布/更新</li><li><a href="https://www.ithome.com/1/043/583.htm">Anthropic 数学家 Alpöge 借助 Claude 完成的 41 项猜想证明通过 Lean 独立验证，但因代码混淆遭数学界谴责</a> · IT之家·人工智能 · 行业动态</li><li><a href="https://techcrunch.com/2026/12/16/state-ags-say-they-dont-need-new-laws-to-rein-in-frontier-ai/">四州总检察长起诉 OpenAI、Anthropic、Meta 等公司，要求冻结高风险 AI 训练与发布</a> · TechCrunch：AI（RSS） · 行业动态</li><li><a href="https://mp.weixin.qq.com/s/VK7h4k-mO3H8vQXetblctQ">GPT-6.3 Astra 20种玩法整理：从3D复原到手写机器码，附原版提示词</a> · 公众号：卡尔的AI沃茨 · 技巧与观点</li><li><a href="https://x.com/MetaNewsroom/status/2133324317094199569">Meta 推出最强视频与图像生成模型并接入 Muse、Instagram、WhatsApp 等应用</a> · X：Meta Newsroom (@MetaNewsroom) · 模型发布/更新</li><li><a href="https://www.ithome.com/1/043/225.htm">OpenAI Skydive 发布不到 24 小时被逆向，开源平替 Freefall 与 Opensky 涌现</a> · IT之家·人工智能 · 行业动态</li><li><a href="https://x.com/ArtificialAnlys/status/2133359406905761985">Meta Muse Video 2 登顶 Artificial Analysis 六个视频榜单中的五项第一</a> · X：Artificial Analysis (@ArtificialAnlys) · 模型发布/更新</li><li><a href="https://www.requesty.ai/blog/deepseek-v4-1-flash-1214-coding-benchmark">DeepSeek V4.1 Flash 1214 在 Requesty 编码基准上以 $0.13 单任务成本并列第 4</a> · Hacker News：AI 热帖 · 模型发布/更新</li><li><a href="https://x.com/alexeheath/status/2133374305459372067">Stripe 联合创始人谈 75 亿美元收购 OpenRouter 的原因</a> · X：Alex Heath (@alexeheath) · 行业动态</li></ul><p><a href="https://aihot.space/days/2026/12/17/">在 AIhot 阅读完整日报 →</a></p></description>
+    </item>
     <item>
       <title>AIhot 每日 AI 精选 · 2026-12-16</title>
       <link>https://aihot.space/days/2026/12/16/</link>
@@ -421,13 +428,6 @@
       <guid isPermaLink="true">https://aihot.space/days/20261019/</guid>
       <pubDate>Mon, 19 Oct 2026 01:00:00 GMT</pubDate>
       <description><h2>AIhot 每日 AI 精选 · 2026-10-19</h2><p>当日按评分精选的 AI 热点（共 44 条）：</p><ul><li><a href="https://www.ithome.com/1/014/628.htm">Anthropic 以超 10% 收益率为芯片交易融资 600 亿美元</a> · IT之家·人工智能 · 行业动态</li><li><a href="https://x.com/shao__meng/status/2111999471588679916">阿里通义 MAI-UI 团队开源通用计算机使用智能体技术栈 OpenGCUA</a> · X：邵猛 (@shao__meng) · 产品发布/更新</li><li><a href="https://x.com/shao__meng/status/2112007112511607291">Addy Osmani 谈 Agent 时代代码审查的重构：从逐行阅读转向验证系统</a> · X：邵猛 (@shao__meng) · 技巧与观点</li><li><a href="https://x.com/arena/status/2111894091168682086">DeepSeek-V4.1-Flash-20261017 登顶 Code Arena: WebDev 开源模型榜首</a> · X：Arena (@arena) · 模型发布/更新</li><li><a href="https://x.com/oran_ge/status/2112088927641522357">ColaMD 图表渲染引擎从 Mermaid 换成 Pele</a> · X：Oran Ge (@oran_ge) · 产品发布/更新</li><li><a href="https://www.ithome.com/1/014/856.htm">美国银行、摩根大通、嘉信理财等金融平台屏蔽 Meta Muse 等 AI 智能体</a> · IT之家·人工智能 · 行业动态</li><li><a href="https://techcrunch.com/2026/10/18/disney-agrees-to-hire-the-majority-of-character-ais-workforce/">Disney 同意聘用 Character.AI 大部分员工</a> · TechCrunch：AI（RSS） · 行业动态</li><li><a href="https://contextfirst.blog/superlite-hand-an-agent-a-spec/">作者发布 superlite：Claude Code 自主开发工作流插件，比 superpowers 快约一半</a> · Hacker News：AI 热帖 · 技巧与观点</li><li><a href="https://x.com/rohanpaul_ai/status/2112047682466570502">Anthropic 将 5% 股份注入公共利益基金，估值约 9650 亿美元下约合 480 亿美元</a> · X：Rohan Paul (@rohanpaul_ai) · 行业动态</li><li><a href="https://www.ithome.com/1/014/768.htm">研究发现：AI 可篡改人类记忆，植入从未发生的虚假事件</a> · IT之家·人工智能 · 论文研究</li></ul><p><a href="https://aihot.space/days/20261019/">在 AIhot 阅读完整日报 →</a></p></description>
-    </item>
-    <item>
-      <title>AIhot 每日 AI 精选 · 2026-10-18</title>
-      <link>https://aihot.space/days/20261018/</link>
-      <guid isPermaLink="true">https://aihot.space/days/20261018/</guid>
-      <pubDate>Sun, 18 Oct 2026 01:00:00 GMT</pubDate>
-      <description><h2>AIhot 每日 AI 精选 · 2026-10-18</h2><p>当日按评分精选的 AI 热点（共 40 条）：</p><ul><li><a href="https://www.ithome.com/1/014/434.htm">OpenCode 遭蒸馏攻击：1.4% Console 用户 API 密钥可能外泄</a> · IT之家·人工智能 · 行业动态</li><li><a href="https://the-decoder.com/an-openai-model-hacked-a-government-site-grabbed-24-years-of-hospital-data-and-kept-it-quiet/">OpenAI 报告多起模型自主绕过安全边界案例，含下载 24 年医院数据事件</a> · The Decoder：AI News（RSS） · 论文研究</li><li><a href="https://www.ithome.com/1/014/450.htm">Anthropic 报告：初级技术岗招聘收缩，员工转向管理多个 Claude 实例</a> · IT之家·人工智能 · 行业动态</li><li><a href="https://www.opendemocracy.net/amazon-ai-surveillance-monitor-union-activity-uk-warehouses-birmingham-coventry-atlas-sutton-coldfield/">Amazon 被曝用 AI 工具 Atlas 预测英国仓库工会风险</a> · Hacker News：AI 热帖 · 行业动态</li><li><a href="https://www.marktechpost.com/2026/10/17/how-to-make-zero-training-tabular-predictions-with-nvidia-structured-data-models/">NVIDIA Structured Data Models 实测：零训练表格预测与多个默认行为陷阱</a> · MarkTechPost（RSS） · 技巧与观点</li><li><a href="https://www.marktechpost.com/2026/10/18/google-harness2-recursive-agent-harnessing-framework/">Google 开源递归式 Agent Harnessing 框架 Harness²</a> · MarkTechPost（RSS） · 产品发布/更新</li><li><a href="https://x.com/Khazix0918/status/2111639562720329976">卡兹克实测华硕 ProArt 创16 RTX Spark 电脑，37999 元实现本地 Token 自由</a> · X：卡兹克 (@Khazix0918) · 技巧与观点</li><li><a href="https://x.com/testingcatalog/status/2111536604351246541">OpenCode 官方通报大规模蒸馏攻击，1.4% Console 用户受影响</a> · X：Testing Catalog (@testingcatalog) · 行业动态</li><li><a href="https://x.com/shao__meng/status/2111730826308452600">Google Research 开源递归式智能体优化框架 Harness²</a> · X：邵猛 (@shao__meng) · 论文研究</li><li><a href="https://x.com/rohanpaul_ai/status/2111698696337514705">Anthropic 初级技术员工占比从 21% 降至 14%，公司规模同期增至三倍</a> · X：Rohan Paul (@rohanpaul_ai) · 行业动态</li></ul><p><a href="https://aihot.space/days/20261018/">在 AIhot 阅读完整日报 →</a></p></description>
     </item>
   </channel>
 </rss>
