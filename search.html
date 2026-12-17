@@ -6,6 +6,19 @@
 <title>AIhot · 搜索 AI 热点</title>
 <meta name="description" content="跨全部历史 AI 日报检索，按关键词与分类筛选，快速找到你关心的内容。">
 <link rel="stylesheet" href="/assets/site.css?v=20261207">
+<style>
+/* 日期筛选：仅作用于本页，避免改动全站共享的 site.css（无需 bump 版本号） */
+.date-filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.date-filters .df-label{font-size:14px;color:#3d4859}
+.date-filters select,.date-filters input[type=date]{font-size:14px;color:var(--ink);background:#fff;
+  border:1.5px solid #c3cddf;border-radius:10px;padding:7px 12px;outline:none;
+  transition:border-color .18s,box-shadow .18s}
+.date-filters select:hover,.date-filters input[type=date]:hover{border-color:#a6b4ca}
+.date-filters select:focus,.date-filters input[type=date]:focus{border-color:var(--brand-1);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.date-filters .df-clear{font-size:13px;color:var(--brand-1);background:transparent;border:0;
+  cursor:pointer;padding:7px 10px;border-radius:8px}
+.date-filters .df-clear:hover{background:#eff6ff}
+</style>
 </head>
 <body>
 <nav class="site-nav">
@@ -34,7 +47,7 @@
   <div class="inner">
   <p class="kicker">全站检索 · SEARCH</p>
   <h1>搜索 AI 热点</h1>
-  <p class="lead">跨全部历史日报，按标题、摘要、来源检索，支持按分类筛选。</p>
+  <p class="lead">跨全部历史日报，按标题、摘要、来源检索，支持按分类、月份与具体日期筛选。</p>
   <div class="search-box">
     <input id="q" type="search" placeholder="输入关键词，如：GPT、机器人、开源、Agent…" autocomplete="off">
   </div>
@@ -46,13 +59,22 @@
     <button class="chip" data-label="论文研究" aria-pressed="false">论文</button>
     <button class="chip" data-label="技巧与观点" aria-pressed="false">技巧</button>
   </div>
+  <div class="date-filters" id="date-filters" role="group" aria-label="按日期筛选">
+    <label class="df-label" for="month">月份</label>
+    <select id="month" aria-label="按月份筛选">
+      <option value="">全部月份</option>
+    </select>
+    <label class="df-label" for="day">具体日期</label>
+    <input id="day" type="date" aria-label="按具体日期筛选">
+    <button class="df-clear" id="date-clear" type="button">清除日期</button>
+  </div>
   </div>
 </header>
 
 <main class="wrap">
   <div id="result-meta" class="result-meta">正在加载数据…</div>
   <div class="news-grid" id="results"></div>
-  <div id="empty" class="empty" hidden>没有匹配的结果，换个关键词或分类试试。</div>
+  <div id="empty" class="empty" hidden>没有匹配的结果，换个关键词、分类或日期试试。</div>
 </main>
 
 <footer class="site-footer">
@@ -61,8 +83,9 @@
 </footer>
 
 <script>
-const STATE = { q: "", label: "" };
+const STATE = { q: "", label: "", month: "", day: "" };
 let ARCH = null;
+let MONTHS = [];   // 从数据派生的如有月份列表（YYYY-MM，倒序）
 const $ = (s) => document.querySelector(s);
 
 // 分类 → [左色条/评分色, 胶囊底色, 胶囊文字色]，与首页策展共用同一配色
@@ -95,12 +118,36 @@ function card(it) {
     '<span class="nc-link">查看当日 →</span></div></a>';
 }
 
+// 从数据派生月份下拉选项（倒序：最新月在前），不硬编码月份
+function fillMonths(items) {
+  const set = new Set();
+  const days = [];
+  for (const it of items) {
+    const m = (it.date || "").slice(0, 7);
+    if (/^\d{4}-\d{2}$/.test(m)) set.add(m);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(it.date || "")) days.push(it.date);
+  }
+  // 日期选择器限定在数据实际范围内，避免选到无数据的日期
+  if (days.length) {
+    days.sort();
+    $("#day").min = days[0];
+    $("#day").max = days[days.length - 1];
+  }
+  MONTHS = Array.from(set).sort().reverse();
+  $("#month").innerHTML = '<option value="">全部月份</option>' +
+    MONTHS.map((m) => '<option value="' + m + '">' +
+      m.slice(0, 4) + '年' + parseInt(m.slice(5), 10) + '月</option>').join("");
+}
+
 function render() {
   if (!ARCH) return;
   const q = STATE.q.trim().toLowerCase();
   const label = STATE.label;
   let list = ARCH.items;
   if (label) list = list.filter((x) => x.sectionLabel === label);
+  // 日期是月份的细化：精确日期优先（已隐含月份），否则按月筛；两者与关键词/分类 AND 叠加
+  if (STATE.day) list = list.filter((x) => x.date === STATE.day);
+  else if (STATE.month) list = list.filter((x) => (x.date || "").startsWith(STATE.month));
   if (q) {
     list = list.filter((x) =>
       (x.title || "").toLowerCase().includes(q) ||
@@ -113,8 +160,9 @@ function render() {
   const MAX = 200;
   const shown = list.slice(0, MAX);
   $("#results").innerHTML = shown.map(card).join("");
+  const scope = STATE.day ? STATE.day : (STATE.month ? STATE.month : "全部日期");
   $("#result-meta").textContent =
-    "匹配 " + list.length + " 条" + (list.length > MAX ? "（仅显示前 " + MAX + " 条）" : "");
+    scope + " · 匹配 " + list.length + " 条" + (list.length > MAX ? "（仅显示前 " + MAX + " 条）" : "");
   $("#empty").hidden = list.length !== 0;
 }
 
@@ -122,6 +170,7 @@ fetch("/assets/data.json")
   .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then((d) => {
     ARCH = d;
+    fillMonths(d.items);
     $("#result-meta").textContent = "共 " + d.total + " 条历史资讯，输入关键词开始检索";
     render();
   })
@@ -144,6 +193,37 @@ $("#filters").addEventListener("click", (e) => {
   render();
   // 回到「全部」时把结果区滚进视野，避免大屏下首屏看不到列表变化
   if (!STATE.label) window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+// 月份：选月份即视为「月粒度」→ 清空具体日期；选「全部月份」则只清月份
+$("#month").addEventListener("change", (e) => {
+  STATE.month = e.target.value;
+  STATE.day = "";
+  $("#day").value = "";
+  render();
+});
+// 具体日期：精确日期优先。若该日期所在月存在于下拉列表，联动同步月份显示。
+// 若日期不在数据范围（该月无数据），月份下拉置「全部」，避免显示与筛选不一致。
+$("#day").addEventListener("change", (e) => {
+  STATE.day = e.target.value;
+  if (STATE.day) {
+    const m = STATE.day.slice(0, 7);
+    STATE.month = MONTHS.includes(m) ? m : "";
+    $("#month").value = STATE.month;
+  } else {
+    // 清空日期时保留月份筛选（若之前选了月份），让用户可继续按月浏览
+    render();
+    return;
+  }
+  render();
+});
+// 清除日期：月份与具体日期一并复位
+$("#date-clear").addEventListener("click", () => {
+  STATE.month = "";
+  STATE.day = "";
+  $("#month").value = "";
+  $("#day").value = "";
+  render();
 });
 </script>
 </body>
