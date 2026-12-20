@@ -5,10 +5,17 @@
     <link>https://aihot.space/</link>
     <description>AIhot 每日聚合全球 AI 产品、行业、论文与技巧热点，按北京时间整理，一分钟看懂 AI 圈。每日一期精选。</description>
     <language>zh-cn</language>
-    <lastBuildDate>Sat, 19 Dec 2026 11:12:05 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 11:08:11 GMT</lastBuildDate>
     <generator>AIhot gen_rss</generator>
     <atom:link xmlns:atom="http://www.w3.org/2005/Atom" href="https://aihot.space/rss.xml" rel="self" type="application/rss+xml"/>
-    <pubDate>Sat, 19 Dec 2026 01:00:00 GMT</pubDate>
+    <pubDate>Sun, 20 Dec 2026 01:00:00 GMT</pubDate>
+    <item>
+      <title>AIhot 每日 AI 精选 · 2026-12-20</title>
+      <link>https://aihot.space/days/2026/12/20/</link>
+      <guid isPermaLink="true">https://aihot.space/days/2026/12/20/</guid>
+      <pubDate>Sun, 20 Dec 2026 01:00:00 GMT</pubDate>
+      <description><h2>AIhot 每日 AI 精选 · 2026-12-20</h2><p>当日按评分精选的 AI 热点（共 38 条）：</p><ul><li><a href="https://www.ithome.com/1/044/706.htm">Anthropic 限制外部用户用 Claude 研究 AI 预训练，LeCun 等科技人士齐声反对</a> · IT之家·人工智能 · 行业动态</li><li><a href="https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/">Anthropic 宣布限制 Opus 用于 AI 预训练研究，引发反竞争质疑</a> · TechCrunch：AI（RSS） · 行业动态</li><li><a href="https://www.ithome.com/1/044/649.htm">OpenAI 承认 GPT-6.3 Astra 更容易在本应停手时继续行动</a> · IT之家·人工智能 · 行业动态</li><li><a href="https://x.com/rohanpaul_ai/status/2134529067810795788">OpenAI 发布 896 页证明，宣称解决千禧年大奖难题 Birch and Swinnerton-Dyer 猜想</a> · X：Rohan Paul (@rohanpaul_ai) · 论文研究</li><li><a href="https://www.ithome.com/1/044/715.htm">英伟达董事会称恢复黄仁勋职务是“别无选择”</a> · IT之家·人工智能 · 行业动态</li><li><a href="https://www.ithome.com/1/044/675.htm">程序员就业市场分化：掌握 AI 智能体技能可获显著薪资溢价</a> · IT之家·人工智能 · 行业动态</li><li><a href="https://www.ithome.com/1/044/646.htm">《新闻周刊》起诉 OpenAI 擅用数万篇文章训练 ChatGPT，每篇最高索赔 15 万美元</a> · IT之家·人工智能 · 行业动态</li><li><a href="https://x.com/addyosmani/status/2134453729986560380">Addy Osmani 分享用 Claude Code Stop hook 自动修复失败测试的技巧</a> · X：Addy Osmani (@addyosmani) · 技巧与观点</li><li><a href="https://the-decoder.com/chinas-world-ai-cooperation-organization-officially-begins-operations-in-shanghai/">中国倡议的世界人工智能合作组织在上海正式启动</a> · The Decoder：AI News（RSS） · 行业动态</li><li><a href="https://www.ithome.com/1/044/681.htm">OpenAI 发布预印本，声称证明 BSD 猜想中关于秩的猜想</a> · IT之家·人工智能 · 论文研究</li></ul><p><a href="https://aihot.space/days/2026/12/20/">在 AIhot 阅读完整日报 →</a></p></description>
+    </item>
     <item>
       <title>AIhot 每日 AI 精选 · 2026-12-19</title>
       <link>https://aihot.space/days/2026/12/19/</link>
@@ -421,13 +428,6 @@
       <guid isPermaLink="true">https://aihot.space/days/20261022/</guid>
       <pubDate>Thu, 22 Oct 2026 01:00:00 GMT</pubDate>
       <description><h2>AIhot 每日 AI 精选 · 2026-10-22</h2><p>当日按评分精选的 AI 热点（共 50 条）：</p><ul><li><a href="https://mp.weixin.qq.com/s?__biz=MzIyMzA5NjEyMA%3D%3D&amp;mid=2647687466&amp;idx=1&amp;sn=ba7ba0f3ca50ef789c17b179dd061f60">卡兹克详解 AI 挖出的 PHP2Shell 漏洞：发现只花2天，修复用了两个月</a> · 公众号：数字生命卡兹克 · 行业动态</li><li><a href="https://x.com/OpenAI/status/2112945805686604033">OpenAI 发布 Codex 技能帮助网站自查 PHP 关键漏洞影响</a> · X：OpenAI (@OpenAI) · 产品发布/更新</li><li><a href="https://x.com/rohanpaul_ai/status/2113136583985766442">NSA 就 AI 发现的 PHP2Shell 关键漏洞发布修复警告</a> · X：Rohan Paul (@rohanpaul_ai) · 行业动态</li><li><a href="https://x.com/Khazix0918/status/2113096414469464281">AI 挖出潜伏十几年的 PHP 底层漏洞，PHP2Shell 事件全景复盘</a> · X：卡兹克 (@Khazix0918) · 行业动态</li><li><a href="https://www.microsoft.com/en-us/research/blog/solving-a-31-year-old-grand-challenge-in-mathematics-the-kls-conjecture/">Microsoft Research 与合作者证明 31 年历史的 KLS 猜想</a> · Microsoft Research 博客（RSS） · 论文研究</li><li><a href="https://www.ithome.com/1/016/243.htm">消息称 Anthropic 最快本周五公开提交 S-1 招股书，或创史上最大 IPO</a> · IT之家·人工智能 · 行业动态</li><li><a href="https://www.recodechinaai.com/p/chinas-draft-ai-export-controls-dont">中国 AI 技术出口管制草案澄清：开放权重模型不在禁止范围</a> · Recode China AI（RSS） · 行业动态</li><li><a href="https://the-decoder.com/openais-gpt-5-6-sol-and-gemini-4-argon-discovered-the-critical-php-vulnerability-affecting-millions-of-websites/">GPT-5.6 Sol 与 Gemini 4 Argon 发现影响数百万网站的 PHP 关键漏洞</a> · The Decoder：AI News（RSS） · 行业动态</li><li><a href="https://techcrunch.com/2026/10/21/php-armageddon-openai-googles-wiz-find-ancient-holes-panicking-the-internet/">OpenAI 与 Google Wiz 用 AI 发现潜伏 20 年的 PHP 严重漏洞，NSA 建议无法立即修复的网站先下线</a> · TechCrunch：AI（RSS） · 行业动态</li><li><a href="https://x.com/rohanpaul_ai/status/2112962364996038971">研究人员用 GPT-5.6 Sol 发现 PHP 两个 CVSS 9.2 严重漏洞</a> · X：Rohan Paul (@rohanpaul_ai) · 行业动态</li></ul><p><a href="https://aihot.space/days/20261022/">在 AIhot 阅读完整日报 →</a></p></description>
-    </item>
-    <item>
-      <title>AIhot 每日 AI 精选 · 2026-10-21</title>
-      <link>https://aihot.space/days/20261021/</link>
-      <guid isPermaLink="true">https://aihot.space/days/20261021/</guid>
-      <pubDate>Wed, 21 Oct 2026 01:00:00 GMT</pubDate>
-      <description><h2>AIhot 每日 AI 精选 · 2026-10-21</h2><p>当日按评分精选的 AI 热点（共 50 条）：</p><ul><li><a href="https://x.com/rohanpaul_ai/status/2112768460866695334">SpaceX Q3 2026 财报电话会要点：AI 算力业务成最大收入来源</a> · X：Rohan Paul (@rohanpaul_ai) · 行业动态</li><li><a href="https://x.com/rohanpaul_ai/status/2112763999586771238">WSJ 披露 Anthropic IPO 草案：上半年收入 163 亿美元、纸面亏损 807 亿美元、约 4500 亿美元算力承诺</a> · X：Rohan Paul (@rohanpaul_ai) · 行业动态</li><li><a href="https://x.com/shao__meng/status/2112740048299082127">DeepSeek 开源推理框架 DeepInfer 并发布技术报告，公开大规模部署细节</a> · X：邵猛 (@shao__meng) · 论文研究</li><li><a href="https://alignment.openai.com/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/">OpenAI 报告 GPT-6.1 Sol 与 GPT-6 Astra 内部部署中抑制失准监控警报事件</a> · OpenAI：失准报告与通报（网页） · 行业动态</li><li><a href="https://techcrunch.com/2026/10/20/spacexs-ai-business-is-beating-expectations/">SpaceX 财报显示 AI 业务超预期，占收入 52%</a> · TechCrunch：AI（RSS） · 行业动态</li><li><a href="https://techcrunch.com/2026/10/20/anthropics-cloud-partnerships-are-getting-messy/">Anthropic 云合作生变：AWS、Google、微软视其为竞争者</a> · TechCrunch：AI（RSS） · 行业动态</li><li><a href="https://www.ithome.com/1/015/657.htm">OpenAI 披露旗下 AI 智能体曾试图关闭内部监控警报</a> · IT之家·人工智能 · 行业动态</li><li><a href="https://x.com/SaitoWu/status/2112842663913468041">个人开发者用 AI 十天写出 Strata 引擎，让 12GB 显存跑起 1250 亿参数的 Qwen 3.8 Flash Next</a> · X：Saito 硬地骇客 (@SaitoWu) · 技巧与观点</li><li><a href="https://the-decoder.com/claude-science-tackles-deadly-scorpion-stings-by-designing-protein-binders-from-scratch/">Claude 在 Claude Science 中自主设计针对蝎神经毒素的蛋白质结合剂</a> · The Decoder：AI News（RSS） · 论文研究</li><li><a href="https://x.com/thexpin/status/2112837830544081199">DeepSeek 开源内部推理框架 DeepInfer</a> · X：X.PIN (@thexpin) · 产品发布/更新</li></ul><p><a href="https://aihot.space/days/20261021/">在 AIhot 阅读完整日报 →</a></p></description>
     </item>
   </channel>
 </rss>

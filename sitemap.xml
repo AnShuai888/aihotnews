@@ -2,19 +2,23 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://aihot.space/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://aihot.space/search.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://aihot.space/about/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://aihot.space/contact/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://aihot.space/days/2026/12/20/</loc>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://aihot.space/days/2026/12/19/</loc>
@@ -42,6 +46,10 @@
   </url>
   <url>
     <loc>https://aihot.space/days/20261213/</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://aihot.space/weekly/20261213/</loc>
     <lastmod>2026-12-13</lastmod>
   </url>
   <url>
