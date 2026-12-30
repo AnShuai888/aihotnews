@@ -5,10 +5,17 @@
     <link>https://aihot.space/</link>
     <description>AIhot 每日聚合全球 AI 产品、行业、论文与技巧热点，按北京时间整理，一分钟看懂 AI 圈。每日一期精选。</description>
     <language>zh-cn</language>
-    <lastBuildDate>Tue, 29 Dec 2026 11:09:37 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 11:04:24 GMT</lastBuildDate>
     <generator>AIhot gen_rss</generator>
     <atom:link xmlns:atom="http://www.w3.org/2005/Atom" href="https://aihot.space/rss.xml" rel="self" type="application/rss+xml"/>
-    <pubDate>Tue, 29 Dec 2026 01:00:00 GMT</pubDate>
+    <pubDate>Wed, 30 Dec 2026 01:00:00 GMT</pubDate>
+    <item>
+      <title>AIhot 每日 AI 精选 · 2026-12-30</title>
+      <link>https://aihot.space/days/2026/12/30/</link>
+      <guid isPermaLink="true">https://aihot.space/days/2026/12/30/</guid>
+      <pubDate>Wed, 30 Dec 2026 01:00:00 GMT</pubDate>
+      <description><h2>AIhot 每日 AI 精选 · 2026-12-30</h2><p>当日按评分精选的 AI 热点（共 46 条）：</p><ul><li><a href="https://the-decoder.com/alphabet-calls-the-gemini-code-theft-material-but-wont-say-whether-model-weights-were-stolen-too/">Alphabet 称 Gemini 模型代码被盗事件属重大事项，FBI 已介入调查</a> · The Decoder：AI News（RSS） · 行业动态</li><li><a href="https://qwen.ai/blog?id=qwen-image-3.5">阿里 Qwen 发布 Qwen-Image-3.5 图像生成与编辑模型</a> · Qwen 官方博客 · 模型发布/更新</li><li><a href="https://www.ithome.com/1/049/450.htm">谷歌披露 Gemini 4 Hydrogen 与 Carbon 部分代码被窃，FBI 介入调查</a> · IT之家·人工智能 · 行业动态</li><li><a href="https://www.ithome.com/1/049/442.htm">谷歌 AI 芯片产量明年或将追平英伟达，Meta 已同意大笔 TPU 算力订单</a> · IT之家·人工智能 · 行业动态</li><li><a href="https://x.com/rohanpaul_ai/status/2137986302964597053">Google 披露 Gemini 4 代码被窃事件</a> · X：Rohan Paul (@rohanpaul_ai) · 行业动态</li><li><a href="https://mp.weixin.qq.com/s/fUA_6h2SHYuPQIX-ipzXrA">Qwen-Image-3.5 发布：百轮编辑稳定、10 张参考图融合与 RGBA 透明生成</a> · 公众号：通义实验室（千问） · 模型发布/更新</li><li><a href="https://www.ithome.com/1/049/444.htm">Anthropic 工程师就 Claude 桌面版防欺诈测试致歉</a> · IT之家·人工智能 · 行业动态</li><li><a href="https://www.ithome.com/1/049/449.htm">马斯克、奥尔特曼、阿莫迪等五大AI企业CEO明年2月赴美国国会就AI安全作证</a> · IT之家·人工智能 · 行业动态</li><li><a href="https://the-decoder.com/someone-may-have-proved-part-of-the-grand-unified-theory-of-mathematics-with-ai/">匿名作者发布 AI 辅助的 Langlands 纲领部分证明</a> · The Decoder：AI News（RSS） · 论文研究</li><li><a href="https://www.ithome.com/1/049/656.htm">阿里发布 Qwen-Audio-4 系列语音模型，TTS 登顶 Artificial Analysis 双榜</a> · IT之家·人工智能 · 模型发布/更新</li></ul><p><a href="https://aihot.space/days/2026/12/30/">在 AIhot 阅读完整日报 →</a></p></description>
+    </item>
     <item>
       <title>AIhot 每日 AI 精选 · 2026-12-29</title>
       <link>https://aihot.space/days/2026/12/29/</link>
@@ -421,13 +428,6 @@
       <guid isPermaLink="true">https://aihot.space/days/20261101/</guid>
       <pubDate>Sun, 01 Nov 2026 01:00:00 GMT</pubDate>
       <description><h2>AIhot 每日 AI 精选 · 2026-11-01</h2><p>当日按评分精选的 AI 热点（共 32 条）：</p><ul><li><a href="https://www.ithome.com/1/020/632.htm">彭博社统计：Alphabet、Meta、微软、亚马逊、甲骨文承诺投入超3万亿美元建AI基础设施</a> · IT之家·人工智能 · 行业动态</li><li><a href="https://simonwillison.net/2026/Oct/31/how-we-took-over-chatgpt-accounts/">Parameter Labs 揭示如何接管 ChatGPT 账户的攻击链</a> · Simon Willison 博客 · 行业动态</li><li><a href="https://openrouter.ai/blog/tutorials/ai-code-review/">OpenRouter 教程：用 Responses API 构建可在 Linux 沙箱验证 bug 的 AI 代码审查脚本</a> · OpenRouter：Announcements（RSS） · 技巧与观点</li><li><a href="https://blog.talosintelligence.com/appraisal-by-ai-model-driven-victim-prioritization-in-the-volta-infostealer/">Talos 分析 VOLTA 窃密木马：用 LLM 给受害者按变现价值排序</a> · Hacker News：AI 热帖 · 论文研究</li><li><a href="https://techcrunch.com/2026/10/31/openai-reportedly-lowers-funding-target-for-new-round/">OpenAI 传闻将新一轮融资目标下调至 200 亿美元</a> · TechCrunch：AI（RSS） · 行业动态</li><li><a href="https://mp.weixin.qq.com/s?__biz=MzIyMzA5NjEyMA%3D%3D&amp;mid=2647688028&amp;idx=1&amp;sn=e509269da2e0e0b4d4dfbb121b42204b">OpenAI 12月起将ChatGPT与Codex合并为统一Token额度</a> · 公众号：数字生命卡兹克 · 行业动态</li><li><a href="https://x.com/rohanpaul_ai/status/2116855559034912990">Google 论文提出 FlowAgent 在代码合并前自动修复失败的测试</a> · X：Rohan Paul (@rohanpaul_ai) · 论文研究</li><li><a href="https://www.ithome.com/1/020/651.htm">Roblox 平台 AI 游戏突破 7 万款，9 月排名前 100 作品超 80% 使用 AI 辅助开发</a> · IT之家·人工智能 · 行业动态</li><li><a href="https://www.ithome.com/1/020/737.htm">Exin Therapeutics 让 AI 智能体给小鼠做脑部手术治疗癫痫</a> · IT之家·人工智能 · 行业动态</li><li><a href="https://the-decoder.com/anthropics-watermark-rollout-leaves-a-loophole-on-two-older-claude-models/">Anthropic 为四个旧款 Claude 模型补装水印，两个旧模型可通过采样参数绕过</a> · The Decoder：AI News（RSS） · 行业动态</li></ul><p><a href="https://aihot.space/days/20261101/">在 AIhot 阅读完整日报 →</a></p></description>
-    </item>
-    <item>
-      <title>AIhot 每日 AI 精选 · 2026-10-31</title>
-      <link>https://aihot.space/days/20261031/</link>
-      <guid isPermaLink="true">https://aihot.space/days/20261031/</guid>
-      <pubDate>Sat, 31 Oct 2026 01:00:00 GMT</pubDate>
-      <description><h2>AIhot 每日 AI 精选 · 2026-10-31</h2><p>当日按评分精选的 AI 热点（共 45 条）：</p><ul><li><a href="https://techcrunch.com/2026/10/30/cracks-are-emerging-in-the-ai-spending-boom/">科技巨头 AI 资本开支超 7400 亿美元，投资者担忧升温引发市场下跌</a> · TechCrunch：AI（RSS） · 行业动态</li><li><a href="https://www.wiz.io/blog/black-october-for-ai-developer-platforms">Wiz 报告“黑色十月”：九个 AI 开发者平台接连披露安全事件</a> · Wiz：Research（安全研究） · 论文研究</li><li><a href="https://mp.weixin.qq.com/s?__biz=MzYzNDE5MDEwMQ%3D%3D&amp;mid=2247489416&amp;idx=1&amp;sn=9525f61df8086fcd6fe4d4183da068de">阿里巴巴与Apple合作，千问集成至Apple智能，11月4日开放测试</a> · 公众号：千问APP（阿里） · 行业动态</li><li><a href="https://www.bbc.co.uk/news/articles/cvwy72e0n72yo">AI 支出担忧引发美股科技股连日下跌，Intel 盘中跌逾 30%</a> · Hacker News：AI 热帖 · 行业动态</li><li><a href="https://the-decoder.com/googles-ai-mode-doesnt-drive-traffic-for-anybody-reddit-ceo-huffman-warns-the-entire-web/">Reddit CEO 称 Google AI Mode 不为任何人带来流量，Reddit 每周流失超百万搜索访问</a> · The Decoder：AI News（RSS） · 行业动态</li><li><a href="https://techcrunch.com/2026/10/30/nvidia-weighs-playing-the-cosigner-for-nscales-ai-data-center-in-west-virginia/">Nvidia 洽谈为 Nscale 西弗吉尼亚 Anthropic 数据中心提供债务担保</a> · TechCrunch：AI（RSS） · 行业动态</li><li><a href="https://alignment.openai.com/how-we-detect-frontier-model-misalignment/">OpenAI 详解如何监控前沿模型的失对齐行为</a> · OpenAI：Alignment 研究博客（RSS） · 论文研究</li><li><a href="https://www.ithome.com/1/020/444.htm">Anthropic IPO 招股文件披露近 9000 亿美元隐性债务</a> · IT之家·人工智能 · 行业动态</li><li><a href="https://www.ithome.com/1/020/395.htm">阿里巴巴：Apple 智能国行用户可自主选择是否开通千问集成功能</a> · IT之家·人工智能 · 行业动态</li><li><a href="https://the-decoder.com/microsoft-offers-a-quarter-of-its-workforce-voluntary-severance-while-shielding-ai-critical-teams/">Microsoft 向约四分之一员工提出自愿离职方案，AI 关键部门除外</a> · The Decoder：AI News（RSS） · 行业动态</li></ul><p><a href="https://aihot.space/days/20261031/">在 AIhot 阅读完整日报 →</a></p></description>
     </item>
   </channel>
 </rss>
