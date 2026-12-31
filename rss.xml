@@ -5,10 +5,17 @@
     <link>https://aihot.space/</link>
     <description>AIhot 每日聚合全球 AI 产品、行业、论文与技巧热点，按北京时间整理，一分钟看懂 AI 圈。每日一期精选。</description>
     <language>zh-cn</language>
-    <lastBuildDate>Wed, 30 Dec 2026 11:04:24 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 13:39:47 GMT</lastBuildDate>
     <generator>AIhot gen_rss</generator>
     <atom:link xmlns:atom="http://www.w3.org/2005/Atom" href="https://aihot.space/rss.xml" rel="self" type="application/rss+xml"/>
-    <pubDate>Wed, 30 Dec 2026 01:00:00 GMT</pubDate>
+    <pubDate>Thu, 31 Dec 2026 01:00:00 GMT</pubDate>
+    <item>
+      <title>AIhot 每日 AI 精选 · 2026-12-31</title>
+      <link>https://aihot.space/days/2026/12/31/</link>
+      <guid isPermaLink="true">https://aihot.space/days/2026/12/31/</guid>
+      <pubDate>Thu, 31 Dec 2026 01:00:00 GMT</pubDate>
+      <description><h2>AIhot 每日 AI 精选 · 2026-12-31</h2><p>当日按评分精选的 AI 热点（共 50 条）：</p><ul><li><a href="https://www.ithome.com/1/050/634.htm">《纽约时报》曝 SpaceX 用 Claude 蒸馏训练 Grok，马斯克否认并放话 Grok 5</a> · IT之家·人工智能 · 行业动态</li><li><a href="https://the-decoder.com/elon-musks-spacexsi-reportedly-trained-grok-on-claudes-answers/">纽约时报报道 SpaceX 用 Claude 回答训练 Grok，Anthropic 封禁后双方仍保持算力合作</a> · The Decoder：AI News（RSS） · 行业动态</li><li><a href="https://mp.weixin.qq.com/s/4ZkaFTSIvdC6BwATQPYWgA">千问发布 Qwen-Audio-4 系列语音模型，含 Live、TTS、ASR 三款</a> · 公众号：通义实验室（千问） · 模型发布/更新</li><li><a href="https://www.hallattorneys.com/anthropic">Anthropic 因 Claude Desktop 的 Umber Finch 检测程序遭隐私集体诉讼</a> · Hacker News：AI 热帖 · 行业动态</li><li><a href="https://www.ithome.com/1/050/394.htm">Claude 桌面端隐藏设备检测程序遭用户集体诉讼</a> · IT之家·人工智能 · 行业动态</li><li><a href="https://mp.weixin.qq.com/s/XP3F06BR_x5MaNT1VbPNPA">Qwen-Audio-4 系列发布：Live 全双工语音、TTS 与 ASR 三款专项模型</a> · 公众号：阿里语音AI（通义实验室） · 模型发布/更新</li><li><a href="https://www.ithome.com/1/050/382.htm">Anthropic 被曝悄悄引入电脑信息收集工具，引发众怒后又紧急停用</a> · IT之家·人工智能 · 行业动态</li><li><a href="https://reclaimthenet.org/california-outlaws-ai-tools-without-image-tagging">加州新法禁止提供不嵌入水印的免费 AI 工具</a> · Hacker News：AI 热帖 · 行业动态</li><li><a href="https://x.com/rohanpaul_ai/status/2138371621677334752">OpenPhysics-Bench：AI 智能体在 41 道开放物理题中改进 30 道</a> · X：Rohan Paul (@rohanpaul_ai) · 论文研究</li><li><a href="https://fireworks.ai/blog/kimi-k3-2-flash-fireworks/">Kimi K3.2 Flash 上线 Fireworks：在 Harvey LAB: Contracts 排名第一</a> · Fireworks AI（网页） · 模型发布/更新</li></ul><p><a href="https://aihot.space/days/2026/12/31/">在 AIhot 阅读完整日报 →</a></p></description>
+    </item>
     <item>
       <title>AIhot 每日 AI 精选 · 2026-12-30</title>
       <link>https://aihot.space/days/2026/12/30/</link>
@@ -421,13 +428,6 @@
       <guid isPermaLink="true">https://aihot.space/days/20261102/</guid>
       <pubDate>Mon, 02 Nov 2026 01:00:00 GMT</pubDate>
       <description><h2>AIhot 每日 AI 精选 · 2026-11-02</h2><p>当日按评分精选的 AI 热点（共 34 条）：</p><ul><li><a href="https://mp.weixin.qq.com/s?__biz=MzIyMzA5NjEyMA%3D%3D&amp;mid=2647688060&amp;idx=1&amp;sn=e00d7e57b6f0e3670f0e267e677047df">数字生命卡兹克分享折腾一年的Agent自动化系统架构</a> · 公众号：数字生命卡兹克 · 技巧与观点</li><li><a href="https://www.ithome.com/1/021/079.htm">巴西两名律师在诉状中隐藏提示词操纵法院 AI 被罚 1.6 万美元</a> · IT之家·人工智能 · 行业动态</li><li><a href="https://mp.weixin.qq.com/s?__biz=MzkwODU2OTQyNQ%3D%3D&amp;mid=2247498763&amp;idx=1&amp;sn=279f8fb4e43a987fdc0aa2af0b0f7958">腾讯混元发布 Hyra 2.0：让通用 agent 研发可复用的科学工具与模型</a> · 公众号：腾讯混元 · 产品发布/更新</li><li><a href="https://x.com/indigox/status/2117116891470930000">Elon 确认 Memphis 的 Colossus 2 数据中心规模，年底目标约 120 万张 Blackwell GPU</a> · X：indigo (@indigox) · 行业动态</li><li><a href="https://x.com/addyosmani/status/2116986087390486816">Claude Code 技巧：任务变难时输入 ultrathink 提升当前回合推理努力</a> · X：Addy Osmani (@addyosmani) · 技巧与观点</li><li><a href="https://www.ithome.com/1/021/066.htm">阿布扎比与 OpenAI 签署四项协议，覆盖政府、能源及投资领域</a> · IT之家·人工智能 · 行业动态</li><li><a href="https://x.com/indigox/status/2117081722366144728">Andrej Karpathy 周末项目 HackerTube：用 Claude 从 4300 万条 HN 评论中筛选推荐视频</a> · X：indigo (@indigox) · 技巧与观点</li><li><a href="https://x.com/rohanpaul_ai/status/2116983513425883148">Karpathy 用 Claude Code 两小时构建 HackerTube 视频站</a> · X：Rohan Paul (@rohanpaul_ai) · 技巧与观点</li><li><a href="https://www.ithome.com/1/021/122.htm">土耳其竞争管理局就谷歌搜索“AI 概览”“AI 模式”启动调查并实施临时监管措施</a> · IT之家·人工智能 · 行业动态</li><li><a href="https://www.ithome.com/1/020/858.htm">美国特拉华州拟允许 AI 智能体创办和运营企业，设 30 个月监管沙盒</a> · IT之家·人工智能 · 行业动态</li></ul><p><a href="https://aihot.space/days/20261102/">在 AIhot 阅读完整日报 →</a></p></description>
-    </item>
-    <item>
-      <title>AIhot 每日 AI 精选 · 2026-11-01</title>
-      <link>https://aihot.space/days/20261101/</link>
-      <guid isPermaLink="true">https://aihot.space/days/20261101/</guid>
-      <pubDate>Sun, 01 Nov 2026 01:00:00 GMT</pubDate>
-      <description><h2>AIhot 每日 AI 精选 · 2026-11-01</h2><p>当日按评分精选的 AI 热点（共 32 条）：</p><ul><li><a href="https://www.ithome.com/1/020/632.htm">彭博社统计：Alphabet、Meta、微软、亚马逊、甲骨文承诺投入超3万亿美元建AI基础设施</a> · IT之家·人工智能 · 行业动态</li><li><a href="https://simonwillison.net/2026/Oct/31/how-we-took-over-chatgpt-accounts/">Parameter Labs 揭示如何接管 ChatGPT 账户的攻击链</a> · Simon Willison 博客 · 行业动态</li><li><a href="https://openrouter.ai/blog/tutorials/ai-code-review/">OpenRouter 教程：用 Responses API 构建可在 Linux 沙箱验证 bug 的 AI 代码审查脚本</a> · OpenRouter：Announcements（RSS） · 技巧与观点</li><li><a href="https://blog.talosintelligence.com/appraisal-by-ai-model-driven-victim-prioritization-in-the-volta-infostealer/">Talos 分析 VOLTA 窃密木马：用 LLM 给受害者按变现价值排序</a> · Hacker News：AI 热帖 · 论文研究</li><li><a href="https://techcrunch.com/2026/10/31/openai-reportedly-lowers-funding-target-for-new-round/">OpenAI 传闻将新一轮融资目标下调至 200 亿美元</a> · TechCrunch：AI（RSS） · 行业动态</li><li><a href="https://mp.weixin.qq.com/s?__biz=MzIyMzA5NjEyMA%3D%3D&amp;mid=2647688028&amp;idx=1&amp;sn=e509269da2e0e0b4d4dfbb121b42204b">OpenAI 12月起将ChatGPT与Codex合并为统一Token额度</a> · 公众号：数字生命卡兹克 · 行业动态</li><li><a href="https://x.com/rohanpaul_ai/status/2116855559034912990">Google 论文提出 FlowAgent 在代码合并前自动修复失败的测试</a> · X：Rohan Paul (@rohanpaul_ai) · 论文研究</li><li><a href="https://www.ithome.com/1/020/651.htm">Roblox 平台 AI 游戏突破 7 万款，9 月排名前 100 作品超 80% 使用 AI 辅助开发</a> · IT之家·人工智能 · 行业动态</li><li><a href="https://www.ithome.com/1/020/737.htm">Exin Therapeutics 让 AI 智能体给小鼠做脑部手术治疗癫痫</a> · IT之家·人工智能 · 行业动态</li><li><a href="https://the-decoder.com/anthropics-watermark-rollout-leaves-a-loophole-on-two-older-claude-models/">Anthropic 为四个旧款 Claude 模型补装水印，两个旧模型可通过采样参数绕过</a> · The Decoder：AI News（RSS） · 行业动态</li></ul><p><a href="https://aihot.space/days/20261101/">在 AIhot 阅读完整日报 →</a></p></description>
     </item>
   </channel>
 </rss>
